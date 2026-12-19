@@ -14,17 +14,17 @@ DIST = ROOT / "dist"
 # Explicit entries prevent any sibling add-ons or local files entering a release.
 RUNTIME = {
     "gv-suite.php", "readme.txt", "LICENSE",
-    "includes/Admin.php", "includes/Core.php", "includes/Connect.php",
+    "includes/Block.php", "assets/block.js", "includes/Admin.php", "includes/Core.php", "includes/Connect.php",
     "includes/Forms.php", "includes/Entries.php", "includes/Mail.php",
     "assets/admin.css", "assets/forms.css", "assets/forms.js",
     "languages/gv-suite.pot", "languages/gv-suite-ar.po", "languages/gv-suite-ar.mo",
 }
 DEVELOPMENT = {
-    "CHANGELOG.md", "CONTRIBUTING.md", "LICENSE", "README.md", ".gitignore",
+    "ROADMAP.md", "CHANGELOG.md", "CONTRIBUTING.md", "LICENSE", "README.md", ".gitignore",
     ".github/workflows/checks.yml", "docs/extensions.md", "docs/data.md",
-    "docs/mail.md", "docs/verification.md", "tools/build.py", "tests/README.md",
+    "docs/mail.md", "docs/preview.md", "docs/verification.md", "tools/build.py", "tools/directory.py", "tests/README.md",
     "tests/web_flow.py", "tests/integration.php", "tests/mail-catcher.php",
-    "tests/smtp.php", "tests/build_test.py",
+    "tests/block.php", "tests/custom-forms.php", "tests/smtp.php", "tests/build_test.py",
 }
 
 

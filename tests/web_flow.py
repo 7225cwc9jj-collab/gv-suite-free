@@ -164,6 +164,31 @@ def exercise(page, folder, email, password):
     inbox = request(detail, client=admin)[0]
     check(all(x in inbox for x in (email, f"Wagon {marker}", f"Detail {marker}")),
           "Owner cannot read complete quote")
+    followup = Forms(inbox).find(action="gv_suite_entry", op="stage")
+    try:
+        request(post, dict(followup, _wpnonce="invalid", stage="closed"), admin)
+    except HTTPError as exc:
+        check(exc.code == 403, "Wrong stage permission failure")
+    else:
+        raise RuntimeError("Invalid stage nonce accepted")
+    request(post, dict(followup, stage="contacted"), admin)
+    request(post, dict(followup, stage="closed"), admin)
+    changed = snapshot()["latest"]
+    check(changed["stage"] == "contacted" and changed["stage_revision"] == 1
+          and changed["status"] == "failed" and captured() == [True, False],
+          "Stale edit overwrote stage or changed mail")
+    search = Forms(request(panel + "inbox", client=admin)[0]).find(gv_lookup="")
+    search.update(gv_lookup=email.upper(), stage="contacted", status="failed")
+    matches = request(panel + "inbox", search, admin)[0]
+    check(f"Tester {marker}" in matches and "Quote request" in matches,
+          "Exact email with stage and mail filters missed the quote")
+    check(f"Tester {marker}" not in request(panel + "inbox", dict(search, stage="new"), admin)[0],
+          "Stage filter leaked an unrelated entry")
+    check(f"Tester {marker}" not in request(panel + "inbox", dict(search, gv_lookup="other@example.test"), admin)[0],
+          "Email filter leaked an unrelated entry")
+    check("stage=contacted" in request(panel + "overview", client=admin)[0],
+          "Missing dashboard link")
+    print("PASS  Protected follow-up, stale edit, independent mail, exact email and stage filters")
     toggle("mail", True)
     retry = Forms(inbox).find(action="gv_suite_entry", op="retry")
     request(post, retry, admin)

@@ -38,6 +38,10 @@ final class Entries {
 				status varchar(16) NOT NULL DEFAULT 'pending',
 				attempts int(10) unsigned NOT NULL DEFAULT 0,
 				attempted_at datetime DEFAULT NULL,
+				stage varchar(16) NOT NULL DEFAULT 'new',
+				stage_revision bigint(20) unsigned NOT NULL DEFAULT 0,
+				stage_updated datetime DEFAULT NULL,
+				KEY stage_id (stage,id),
 				PRIMARY KEY  (id),
 				UNIQUE KEY request_hash (request_hash),
 				KEY email_hash (email_hash),
@@ -46,7 +50,8 @@ final class Entries {
 			) " . $wpdb->get_charset_collate() . ';'
 		);
 		$index = $wpdb->get_row( $wpdb->prepare( "SHOW INDEX FROM %i WHERE Key_name = 'request_hash'", $table ) );
-		if ( ! $index || (int) $index->Non_unique !== 0 ) {
+		$columns = $wpdb->get_col( $wpdb->prepare( 'SHOW COLUMNS FROM %i', $table ) );
+		if ( array_diff( array( 'stage', 'stage_revision', 'stage_updated' ), $columns ) || ! $index || (int) $index->Non_unique !== 0 ) {
 			return false;
 		}
 		if ( ! wp_next_scheduled( self::CRON ) ) {
@@ -169,7 +174,42 @@ final class Entries {
 		return self::dispatch( $id, 'failed', $attempts );
 	}
 
+	public static function stages(): array {
+		return array(
+			'new'       => __( 'New', 'gv-suite' ),
+			'contacted' => __( 'Contacted', 'gv-suite' ),
+			'booked'    => __( 'Booked', 'gv-suite' ),
+			'closed'    => __( 'Closed', 'gv-suite' ),
+		);
+	}
+
+	/** Separate revision protects two people working in different tabs, even after a reopen. */
+	public static function change_stage( int $id, int $revision, string $stage ): bool {
+		global $wpdb;
+		if ( ! current_user_can( 'manage_options' ) || ! isset( self::stages()[ $stage ] ) || $revision < 0 || $id < 1 ) {
+			return false;
+		}
+		return 1 === $wpdb->query( $wpdb->prepare(
+			'UPDATE %i SET stage = %s, stage_revision = stage_revision + 1, stage_updated = %s
+			WHERE id = %d AND stage_revision = %d AND stage <> %s',
+			self::table(), $stage, gmdate( 'Y-m-d H:i:s' ), $id, $revision, $stage
+		) );
+	}
+
+	public static function stage_counts(): array {
+		global $wpdb;
+		$counts = array_fill_keys( array_keys( self::stages() ), 0 );
+		$rows   = $wpdb->get_results( $wpdb->prepare( 'SELECT stage, COUNT(*) AS amount FROM %i GROUP BY stage', self::table() ) );
+		foreach ( $rows as $row ) {
+			if ( isset( $counts[ $row->stage ] ) ) {
+				$counts[ $row->stage ] = (int) $row->amount;
+			}
+		}
+		return $counts;
+	}
+
 	private static function hydrate( array $row ): array {
+		$row['stage_revision'] = (int) $row['stage_revision'];
 		$row['id']       = (int) $row['id'];
 		$row['attempts'] = (int) $row['attempts'];
 		$row['fields']   = (array) json_decode( $row['fields'], true );
@@ -183,23 +223,28 @@ final class Entries {
 		return $row ? self::hydrate( $row ) : null;
 	}
 
-	public static function count( string $status = '' ): int {
+	/** Exact email searches match the same normalised address as privacy requests. */
+	public static function count( string $status = '', string $stage = '', string $email = '' ): int {
 		global $wpdb;
-		$query = $wpdb->prepare( 'SELECT COUNT(*) FROM %i', self::table() );
-		if ( '' !== $status ) {
-			$query .= $wpdb->prepare( ' WHERE status = %s', $status );
-		}
-		return (int) $wpdb->get_var( $query );
+		$hash = '' === $email ? '' : self::email_hash( $email );
+		return (int) $wpdb->get_var( $wpdb->prepare(
+			"SELECT COUNT(*) FROM %i WHERE (%s = '' OR status = %s)
+			AND (%s = '' OR stage = %s) AND (%s = '' OR email_hash = %s)",
+			self::table(), $status, $status, $stage, $stage, $hash, $hash
+		) );
 	}
 
-	public static function recent( int $limit = 5, string $status = '', int $offset = 0 ): array {
+	public static function recent( int $limit = 5, string $status = '', int $offset = 0, string $stage = '', string $email = '' ): array {
 		global $wpdb;
-		$query = $wpdb->prepare( 'SELECT * FROM %i', self::table() );
-		if ( '' !== $status ) {
-			$query .= $wpdb->prepare( ' WHERE status = %s', $status );
-		}
-		$query .= $wpdb->prepare( ' ORDER BY id DESC LIMIT %d OFFSET %d', max( 1, min( $limit, 100 ) ), max( 0, $offset ) );
-		return array_map( array( self::class, 'hydrate' ), $wpdb->get_results( $query, ARRAY_A ) ?: array() );
+		$hash = '' === $email ? '' : self::email_hash( $email );
+		$rows = $wpdb->get_results( $wpdb->prepare(
+			"SELECT * FROM %i WHERE (%s = '' OR status = %s)
+			AND (%s = '' OR stage = %s) AND (%s = '' OR email_hash = %s)
+			ORDER BY id DESC LIMIT %d OFFSET %d",
+			self::table(), $status, $status, $stage, $stage, $hash, $hash,
+			max( 1, min( $limit, 100 ) ), max( 0, $offset )
+		), ARRAY_A );
+		return array_map( array( self::class, 'hydrate' ), $rows ?: array() );
 	}
 
 	public static function days(): int {
@@ -234,6 +279,7 @@ final class Entries {
 	private static function field_names(): array {
 		return array(
 			'name'    => __( 'Name', 'gv-suite' ),
+			'form_slug' => __( 'Form ID', 'gv-suite' ),
 			'email'   => __( 'Email', 'gv-suite' ),
 			'vehicle' => __( 'Vehicle', 'gv-suite' ),
 			'service' => __( 'Service', 'gv-suite' ),
@@ -256,6 +302,7 @@ final class Entries {
 			$entry = self::hydrate( $row );
 			$items = array(
 				array( 'name' => __( 'Form', 'gv-suite' ), 'value' => self::form_name( $entry['type'] ) ),
+				array( 'name' => __( 'Stage', 'gv-suite' ), 'value' => self::stages()[ $entry['stage'] ] ),
 				array( 'name' => __( 'Submitted (UTC)', 'gv-suite' ), 'value' => $entry['created_at'] ),
 			);
 			foreach ( self::field_names() as $key => $label ) {
@@ -307,6 +354,8 @@ final class Entries {
 
 	public static function notices(): array {
 		return array(
+			'stage_saved'     => array( 'success', __( 'Enquiry stage saved.', 'gv-suite' ) ),
+			'stage_conflict'  => array( 'warning', __( 'No change saved. Check the current stage and try again if needed.', 'gv-suite' ) ),
 			'entry_removed'   => array( 'success', __( 'Enquiry deleted.', 'gv-suite' ) ),
 			'entry_retention' => array( 'success', __( 'Retention settings saved.', 'gv-suite' ) ),
 			'entry_handed'    => array( 'success', __( 'The mailer accepted the notification.', 'gv-suite' ) ),
@@ -323,7 +372,7 @@ final class Entries {
 
 	public static function handle(): void {
 		global $wpdb;
-		if ( ! current_user_can( 'manage_options' ) || 'POST' !== ( $_SERVER['REQUEST_METHOD'] ?? '' )
+		if ( ! current_user_can( 'manage_options' ) || 'POST' !== ( isset( $_SERVER['REQUEST_METHOD'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REQUEST_METHOD'] ) ) : '' )
 			|| ! is_string( $_POST['_wpnonce'] ?? null ) ) {
 			wp_die( esc_html__( 'You cannot change these enquiries.', 'gv-suite' ), '', array( 'response' => 403 ) );
 		}
@@ -331,10 +380,16 @@ final class Entries {
 		$id       = filter_var( $_POST['id'] ?? 0, FILTER_VALIDATE_INT );
 		$attempts = filter_var( $_POST['attempts'] ?? 0, FILTER_VALIDATE_INT );
 		if ( false === $id || false === $attempts || $attempts < 0 || ( 'retention' !== $op && $id < 1 )
-			|| ! in_array( $op, array( 'retry', 'delete', 'retention' ), true ) ) {
+			|| ! in_array( $op, array( 'retry', 'delete', 'retention', 'stage' ), true ) ) {
 			Core::back( 'inbox', 'entry_invalid' );
 		}
 		check_admin_referer( self::nonce( $op, $id, $attempts ) );
+		if ( 'stage' === $op ) {
+			$stage = is_string( $_POST['stage'] ?? null ) ? sanitize_key( wp_unslash( $_POST['stage'] ) ) : '';
+			// Bind the nonce to the stage revision instead of the independent mail counter.
+			$saved = self::change_stage( $id, $attempts, $stage );
+			Core::back( 'inbox', $saved ? 'stage_saved' : 'stage_conflict', array( 'entry' => $id ) );
+		}
 		if ( 'retention' === $op ) {
 			$days = filter_var( $_POST['days'] ?? '', FILTER_VALIDATE_INT );
 			if ( ! in_array( $days, self::DAYS, true ) ) {
@@ -344,7 +399,7 @@ final class Entries {
 			Core::back( 'inbox', self::days() === $days ? 'entry_retention' : 'entry_invalid' );
 		}
 		if ( 'delete' === $op ) {
-			if ( '1' !== ( $_POST['confirm'] ?? '' ) ) {
+			if ( ! isset( $_POST['confirm'] ) || '1' !== sanitize_text_field( wp_unslash( $_POST['confirm'] ) ) ) {
 				Core::back( 'inbox', 'entry_invalid', array( 'entry' => $id ) );
 			}
 			$deleted = $wpdb->delete( self::table(), array( 'id' => $id ), array( '%d' ) );
@@ -388,19 +443,43 @@ final class Entries {
 			self::detail( self::get( max( 0, (int) $id ) ) );
 			return;
 		}
-		$status = in_array( $_GET['status'] ?? '', self::STATES, true ) ? sanitize_key( wp_unslash( $_GET['status'] ) ) : '';
-		$total  = self::count( $status );
+		// Keep contact details out of URLs, history and referrer headers.
+		$status = is_string( $_GET['status'] ?? null ) ? sanitize_key( wp_unslash( $_GET['status'] ) ) : '';
+		$stage  = is_string( $_GET['stage'] ?? null ) ? sanitize_key( wp_unslash( $_GET['stage'] ) ) : '';
+		$email  = '';
+		$pg     = filter_input( INPUT_GET, 'pg', FILTER_VALIDATE_INT );
+		if ( 'POST' === ( isset( $_SERVER['REQUEST_METHOD'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REQUEST_METHOD'] ) ) : '' ) ) {
+			check_admin_referer( 'gv_suite_search_' . get_current_blog_id(), 'gv_search_token' );
+			$status = is_string( $_POST['status'] ?? null ) ? sanitize_key( wp_unslash( $_POST['status'] ) ) : '';
+			$stage  = is_string( $_POST['stage'] ?? null ) ? sanitize_key( wp_unslash( $_POST['stage'] ) ) : '';
+			$email  = is_string( $_POST['gv_lookup'] ?? null ) ? trim( wp_unslash( $_POST['gv_lookup'] ) ) : '';
+			$pg     = filter_input( INPUT_POST, 'pg', FILTER_VALIDATE_INT );
+			if ( '' !== $email && ( ! is_email( $email ) || sanitize_email( $email ) !== $email ) ) {
+				echo '<p role="alert">' . esc_html__( 'Enter a complete email address.', 'gv-suite' ) . '</p>';
+				echo '<a href="' . esc_url( Core::url( 'inbox' ) ) . '">' . esc_html__( 'Clear filter', 'gv-suite' ) . '</a>';
+				return;
+			}
+		}
+		$status = in_array( $status, self::STATES, true ) ? $status : '';
+		$stage  = isset( self::stages()[ $stage ] ) ? $stage : '';
+		$total  = self::count( $status, $stage, $email );
 		$pages  = max( 1, (int) ceil( $total / self::BATCH ) );
-		$page   = min( $pages, max( 1, (int) filter_var( $_GET['pg'] ?? 1, FILTER_VALIDATE_INT ) ) );
-		$items  = self::recent( self::BATCH, $status, ( $page - 1 ) * self::BATCH );
+		$page   = min( $pages, max( 1, (int) $pg ) );
+		$items  = self::recent( self::BATCH, $status, ( $page - 1 ) * self::BATCH, $stage, $email );
 		?>
 		<div class="gvs-stack">
 			<section class="gvs-card">
 				<div class="gvs-between">
 					<h2><?php esc_html_e( 'Enquiries', 'gv-suite' ); ?></h2>
-					<form class="gvs-row" method="get" action="<?php echo esc_url( admin_url( 'admin.php' ) ); ?>">
-						<input type="hidden" name="page" value="gv-suite">
-						<input type="hidden" name="tab" value="inbox">
+					<form class="gvs-row" id="gv-inbox-search" method="post" action="<?php echo esc_url( Core::url( 'inbox' ) ); ?>" autocomplete="off">
+						<?php wp_nonce_field( 'gv_suite_search_' . get_current_blog_id(), 'gv_search_token', false ); ?>
+						<label for="gv-lookup"><?php esc_html_e( 'Exact email', 'gv-suite' ); ?></label>
+						<input id="gv-lookup" type="email" name="gv_lookup" value="<?php echo esc_attr( $email ); ?>" maxlength="254">
+						<label for="gv-entry-stage"><?php esc_html_e( 'Stage', 'gv-suite' ); ?></label>
+						<select id="gv-entry-stage" name="stage">
+							<option value=""><?php esc_html_e( 'All stages', 'gv-suite' ); ?></option>
+							<?php self::stage_options( $stage ); ?>
+						</select>
 						<label for="gv-entry-status"><?php esc_html_e( 'Notification', 'gv-suite' ); ?></label>
 						<select id="gv-entry-status" name="status">
 							<option value=""><?php esc_html_e( 'All statuses', 'gv-suite' ); ?></option>
@@ -409,6 +488,9 @@ final class Entries {
 							<?php endforeach; ?>
 						</select>
 						<button class="button" type="submit"><?php esc_html_e( 'Filter', 'gv-suite' ); ?></button>
+						<?php if ( $status || $stage || $email ) : ?>
+							<a href="<?php echo esc_url( Core::url( 'inbox' ) ); ?>"><?php esc_html_e( 'Clear filter', 'gv-suite' ); ?></a>
+						<?php endif; ?>
 					</form>
 				</div>
 				<?php if ( $items ) : ?>
@@ -417,6 +499,7 @@ final class Entries {
 							<thead><tr>
 								<th scope="col"><?php esc_html_e( 'From', 'gv-suite' ); ?></th>
 								<th scope="col"><?php esc_html_e( 'Form', 'gv-suite' ); ?></th>
+								<th scope="col"><?php esc_html_e( 'Stage', 'gv-suite' ); ?></th>
 								<th scope="col"><?php esc_html_e( 'Received', 'gv-suite' ); ?></th>
 								<th scope="col"><?php esc_html_e( 'Notification', 'gv-suite' ); ?></th>
 							</tr></thead>
@@ -427,7 +510,8 @@ final class Entries {
 											<?php echo esc_html( $entry['fields']['name'] ?? __( 'View enquiry', 'gv-suite' ) ); ?>
 											<span class="screen-reader-text">#<?php echo esc_html( $entry['id'] ); ?></span>
 										</a></th>
-										<td><?php echo esc_html( self::form_name( $entry['type'] ) ); ?></td>
+										<td><?php echo esc_html( $entry['fields']['form_slug'] ?? self::form_name( $entry['type'] ) ); ?></td>
+										<td><?php echo esc_html( self::stages()[ $entry['stage'] ] ); ?></td>
 										<td><?php echo esc_html( self::date( $entry['created_at'] ) ); ?></td>
 										<td><?php self::badge( $entry['status'] ); ?></td>
 									</tr>
@@ -438,19 +522,19 @@ final class Entries {
 					<?php if ( $pages > 1 ) : ?>
 						<nav class="gvs-actions" aria-label="<?php esc_attr_e( 'Enquiry pages', 'gv-suite' ); ?>">
 							<?php if ( $page > 1 ) : ?>
-								<a class="button" href="<?php echo esc_url( Core::url( 'inbox', array( 'status' => $status, 'pg' => $page - 1 ) ) ); ?>"><?php esc_html_e( 'Previous', 'gv-suite' ); ?></a>
+								<button type="submit" class="button" form="gv-inbox-search" name="pg" value="<?php echo esc_attr( $page - 1 ); ?>"><?php esc_html_e( 'Previous', 'gv-suite' ); ?></button>
 							<?php endif; ?>
 							<?php
 							/* translators: 1: current page, 2: total number of pages. */
 							echo esc_html( sprintf( __( 'Page %1$s of %2$s', 'gv-suite' ), number_format_i18n( $page ), number_format_i18n( $pages ) ) );
 							?>
 							<?php if ( $page < $pages ) : ?>
-								<a class="button" href="<?php echo esc_url( Core::url( 'inbox', array( 'status' => $status, 'pg' => $page + 1 ) ) ); ?>"><?php esc_html_e( 'Next', 'gv-suite' ); ?></a>
+								<button type="submit" class="button" form="gv-inbox-search" name="pg" value="<?php echo esc_attr( $page + 1 ); ?>"><?php esc_html_e( 'Next', 'gv-suite' ); ?></button>
 							<?php endif; ?>
 						</nav>
 					<?php endif; ?>
-				<?php elseif ( $status ) : ?>
-					<p><?php esc_html_e( 'No enquiries match this status.', 'gv-suite' ); ?> <a href="<?php echo esc_url( Core::url( 'inbox' ) ); ?>"><?php esc_html_e( 'Clear filter', 'gv-suite' ); ?></a></p>
+				<?php elseif ( $status || $stage || $email ) : ?>
+					<p><?php esc_html_e( 'No enquiries match these filters.', 'gv-suite' ); ?> <a href="<?php echo esc_url( Core::url( 'inbox' ) ); ?>"><?php esc_html_e( 'Clear filter', 'gv-suite' ); ?></a></p>
 				<?php else : ?>
 					<p><?php esc_html_e( 'Your first enquiry will appear here when someone submits a form.', 'gv-suite' ); ?></p>
 					<?php if ( Core::enabled( 'forms' ) ) : ?>
@@ -482,6 +566,12 @@ final class Entries {
 		<?php
 	}
 
+	private static function stage_options( string $selected ): void {
+		foreach ( self::stages() as $key => $label ) {
+			printf( '<option value="%s" %s>%s</option>', esc_attr( $key ), selected( $selected, $key, false ), esc_html( $label ) );
+		}
+	}
+
 	private static function detail( ?array $entry ): void {
 		?>
 		<p><a href="<?php echo esc_url( Core::url( 'inbox' ) ); ?>"><?php esc_html_e( 'Back to enquiries', 'gv-suite' ); ?></a></p>
@@ -510,6 +600,19 @@ final class Entries {
 				<?php endforeach; ?>
 			</section>
 			<div class="gvs-stack">
+				<section class="gvs-card">
+					<h2><?php esc_html_e( 'Follow-up', 'gv-suite' ); ?></h2>
+					<p><?php esc_html_e( 'For your records only. Changing this stage leaves the calendar and email untouched.', 'gv-suite' ); ?></p>
+					<form class="gvs-row" method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
+						<?php self::controls( 'stage', $entry['id'], $entry['stage_revision'] ); ?>
+						<label for="gv-follow-up"><?php esc_html_e( 'Stage', 'gv-suite' ); ?></label>
+						<select name="stage" id="gv-follow-up"><?php self::stage_options( $entry['stage'] ); ?></select>
+						<button class="button button-primary" type="submit"><?php esc_html_e( 'Save stage', 'gv-suite' ); ?></button>
+					</form>
+					<?php if ( $entry['stage_updated'] ) : ?>
+						<p class="gvs-muted"><?php esc_html_e( 'Last updated', 'gv-suite' ); ?> <?php echo esc_html( self::date( $entry['stage_updated'] ) ); ?></p>
+					<?php endif; ?>
+				</section>
 				<section class="gvs-card">
 					<h2><?php esc_html_e( 'Notification', 'gv-suite' ); ?></h2>
 					<?php self::badge( $status ); ?>

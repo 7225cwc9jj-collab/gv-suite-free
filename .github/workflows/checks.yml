@@ -13,8 +13,10 @@ jobs:
         run: |
           find gv-suite tests -type f -name '*.php' -print0 | xargs -0 -n1 php -l
           node --check gv-suite/assets/forms.js
+          node --check gv-suite/assets/block.js
           php tests/smtp.php
       - name: Check both archives
         run: |
           python3 tests/build_test.py
           python3 tools/build.py
+          python3 tools/directory.py

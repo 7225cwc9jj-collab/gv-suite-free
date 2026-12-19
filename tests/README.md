@@ -5,9 +5,11 @@ From the source directory, run these local checks with PHP 8.1 or later, Python 
 ```sh
 find gv-suite tests -type f -name '*.php' -print0 | xargs -0 -n1 php -l
 node --check gv-suite/assets/forms.js
+node --check gv-suite/assets/block.js
 php tests/smtp.php
 python3 tests/build_test.py
 python3 tools/build.py
+python3 tools/directory.py
 ```
 
 The SMTP test uses stand-ins for the mail transport. It opens no socket. The build test inserts fake private files into a temporary copy and checks the archive contents, reproducibility and rejection of unsafe inputs.
@@ -23,8 +25,10 @@ The SMTP test uses stand-ins for the mail transport. It opens no socket. The bui
 ```sh
 export GV_URL='http://127.0.0.1:8080'
 export GV_TEST_DISPOSABLE=yes
-wp plugin install "$SOURCE/dist/gv-suite-0.1.0.zip" --activate
+wp plugin install "$SOURCE/dist/gv-suite-0.2.0.zip" --activate
 wp eval-file "$SOURCE/tests/integration.php"
+wp eval-file "$SOURCE/tests/custom-forms.php"
+wp eval-file "$SOURCE/tests/block.php"
 python3 "$SOURCE/tests/web_flow.py"
 unset GV_ADMIN_PASS GV_TEST_DISPOSABLE
 ```

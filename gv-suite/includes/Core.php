@@ -4,7 +4,7 @@ namespace GVSuite;
 defined( 'ABSPATH' ) || exit;
 
 final class Core {
-	private const SCHEMA = '1';
+	private const SCHEMA = '2';
 
 	public static function activate( bool $network_wide = false ): void {
 		if ( $network_wide ) {
@@ -53,6 +53,8 @@ final class Core {
 	}
 
 	public static function boot(): void {
+		require_once GV_SUITE_PATH . 'includes/Block.php';
+		Block::boot();
 		load_plugin_textdomain( 'gv-suite', false, dirname( plugin_basename( GV_SUITE_FILE ) ) . '/languages' );
 		if ( get_option( 'gv_suite_schema' ) !== self::SCHEMA && ! self::install() ) {
 			add_action( 'admin_notices', [ self::class, 'database_notice' ] );

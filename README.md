@@ -2,14 +2,14 @@
 
 GV Suite is a free WordPress plugin from GV Web. A visitor can request a quote or send a message. WordPress records it before attempting email, so a broken mail connection does not erase the enquiry.
 
-**Version 0.1.0 · GPL-2.0-or-later · PHP 8.1+ · WordPress 6.6+ · MySQL or MariaDB**
+**Preview 0.2.0 · GPL-2.0-or-later · PHP 8.1+ · WordPress 6.6+ · MySQL or MariaDB**
 
-**[Download gv-suite-0.1.0.zip for WordPress](https://github.com/7225cwc9jj-collab/gv-suite-free/raw/refs/heads/main/downloads/gv-suite-0.1.0.zip)** · [Release notes](CHANGELOG.md) · [Report a problem](https://github.com/7225cwc9jj-collab/gv-suite-free/issues/new?template=feedback.md)
+**[Download the previous 0.1.0 installer](https://github.com/7225cwc9jj-collab/gv-suite-free/raw/refs/heads/main/downloads/gv-suite-0.1.0.zip)** · [Release notes](CHANGELOG.md) · [Report a problem](https://github.com/7225cwc9jj-collab/gv-suite-free/issues/new?template=feedback.md)
 
-Use the link above for installation. GitHub’s green **Code** button downloads the whole development project.
+The download above is for the earlier version. To test **0.2.0**, use a disposable site, run `python3 tools/build.py` in this checkout and install `dist/gv-suite-0.2.0.zip`. GitHub’s green **Code** button downloads the development project. [Read the upgrade and rollback notes](docs/preview.md).
 
 <details>
-<summary>Verify the installer with SHA-256</summary>
+<summary>Verify the 0.1.0 installer with SHA-256</summary>
 
 On a Mac, open Terminal in the folder containing the download and run `shasum -a 256 gv-suite-0.1.0.zip`. Compare the first value with the one below.
 
@@ -21,7 +21,7 @@ cc5317218651c5aff2a3618a0909288b9d9b4f05d67c90db1fcc398ad74176e4
 
 ## Try it without a WordPress site
 
-[Download the interactive demo](https://github.com/7225cwc9jj-collab/gv-suite-free/raw/refs/heads/main/downloads/gv-suite-free-demo.zip), unzip it and open `index.html`. Leave the simulated email outage on and send a test quote. Find the saved message, then restore the mail service and retry. The browser simulation uses no accounts or remote storage. The enquiry stage selector previews 0.2.0.
+[Download the interactive demo](https://github.com/7225cwc9jj-collab/gv-suite-free/raw/refs/heads/main/downloads/gv-suite-free-demo.zip), unzip it and open `index.html`. Leave the simulated email outage on and send a test quote. Find the saved message, then restore the mail service and retry. The browser simulation uses no accounts or remote storage. The enquiry stage selector simulates the 0.2.0 workflow.
 
 [Read the roadmap](ROADMAP.md) · [Pick a first task](https://github.com/7225cwc9jj-collab/gv-suite-free/labels/good%20first%20issue) · [Help test a form](https://github.com/7225cwc9jj-collab/gv-suite-free/issues/1)
 
@@ -29,7 +29,7 @@ cc5317218651c5aff2a3618a0909288b9d9b4f05d67c90db1fcc398ad74176e4
 
 1. Upload the **installable plugin ZIP** under **Plugins → Add Plugin → Upload Plugin**. Activate GV Suite on the individual site. For a source checkout, run `python3 tools/build.py` first and use the plugin archive in `dist/`.
 2. Open **GV Suite → Forms**. Select a template, review its labels, order and notification recipient, and save any changes.
-3. Add a **Shortcode** block to a regular page or post. Paste the appropriate shortcode from the table below, publish, and open the public page.
+3. Add the **GV Suite Form** block to a regular post or page and choose an active form. Alternatively, use the Shortcode block with one of the examples below. Publish and open the public page.
 4. Submit a test using details you control. Check **GV Suite → Enquiries** and the recipient's inbox separately. A mail handoff is not proof of delivery.
 
 | Template | Shortcode | Fields |
@@ -37,11 +37,12 @@ cc5317218651c5aff2a3618a0909288b9d9b4f05d67c90db1fcc398ad74176e4
 | Contact | `[gv_form type="contact"]` | Name, email and message |
 | Request a quote | `[gv_form type="quote"]` | The same three fields, plus vehicle and service |
 
-The two forms have independent settings. All pages using the same template share its settings. Vehicle and service can be made required. Name, email and message are always required. Only users with `manage_options` can read the inbox.
+Create as many named copies of the two templates as your site needs. Each copy has separate settings. Review the notification recipient before publishing. A copy starts with the site administrator address. Use **Pause** on a named form to stop displaying it while keeping its settings. All pages embedding the same form share its settings. Vehicle and service can be made required. Name, email and message are always required. Only users with `manage_options` can read the inbox.
 
 ## How it works
 
 - **Overview** shows recent requests and email status without showing visitors' names or contact details. Turn either module off without losing its settings.
+- **Follow-up** lets you find a request by exact email and mark it New, Contacted, Booked or Closed. These labels track progress without scheduling anything or sending a message.
 - **Enquiries** stores submissions in a site-specific table, prevents duplicate saves on replay, tracks known failures and suppresses retries when delivery is uncertain. [Data handling](docs/data.md) describes the default 90-day cleanup, privacy tools and manual removal.
 - **Email setup** keeps WordPress mail by default. A dedicated, encrypted [SMTP route](docs/mail.md) is optional. Notification emails link to the admin inbox. The plugin never automatically contacts the visitor.
 - **Settings** offers per-user automatic, light or dark appearance and opt-in permissions for installed [GV Connect and GV AI adapters](docs/extensions.md). The package includes no external AI provider or automatic AI processing.

@@ -25,34 +25,36 @@ final class Admin {
 		} );
 	}
 
-	private static function check( string $action ): void {
-		if ( ! current_user_can( 'manage_options' ) || 'POST' !== ( $_SERVER['REQUEST_METHOD'] ?? '' )
+	private static function check(): void {
+		if ( ! current_user_can( 'manage_options' ) || 'POST' !== ( isset( $_SERVER['REQUEST_METHOD'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REQUEST_METHOD'] ) ) : '' )
 			|| ! is_string( $_POST['_wpnonce'] ?? null ) ) {
 			wp_die( esc_html__( 'Administrator access is required.', 'gv-suite' ), '', [ 'response' => 403 ] );
 		}
-		check_admin_referer( $action . '_' . get_current_blog_id() );
 	}
 
 	public static function toggle(): void {
 		$slug = is_string( $_POST['module'] ?? null ) ? sanitize_key( wp_unslash( $_POST['module'] ) ) : '';
-		self::check( 'gv_suite_toggle_' . $slug );
-		if ( ! isset( Core::modules()[ $slug ] ) || ! in_array( $_POST['enable'] ?? null, [ '0', '1' ], true ) ) {
+		self::check();
+		check_admin_referer( 'gv_suite_toggle_' . $slug . '_' . get_current_blog_id() );
+		$enable = is_string( $_POST['enable'] ?? null ) ? sanitize_text_field( wp_unslash( $_POST['enable'] ) ) : '';
+		if ( ! isset( Core::modules()[ $slug ] ) || ! in_array( $enable, [ '0', '1' ], true ) ) {
 			Core::back( 'overview', 'invalid' );
 		}
 		$state          = (array) get_option( 'gv_suite_modules', [] );
-		$state[ $slug ] = '1' === $_POST['enable'];
+		$state[ $slug ] = '1' === $enable;
 		update_option( 'gv_suite_modules', $state );
 		Core::back( 'overview', Core::enabled( $slug ) === $state[ $slug ] ? 'toggled' : 'invalid' );
 	}
 
 	public static function save(): void {
-		self::check( 'gv_suite_preferences' );
-		$mode = $_POST['appearance'] ?? null;
+		self::check();
+		check_admin_referer( 'gv_suite_preferences_' . get_current_blog_id() );
+		$mode = is_string( $_POST['appearance'] ?? null ) ? sanitize_key( wp_unslash( $_POST['appearance'] ) ) : '';
 		if ( ! in_array( $mode, self::MODES, true ) || ! isset( $_POST['complete'] ) ) {
 			Core::back( 'settings', 'invalid' );
 		}
 		$grants = [];
-		$posted = is_array( $_POST['grants'] ?? null ) ? $_POST['grants'] : [];
+		$posted = is_array( $_POST['grants'] ?? null ) ? map_deep( wp_unslash( $_POST['grants'] ), 'sanitize_text_field' ) : [];
 		foreach ( Connect::providers() as $provider => $adapter ) {
 			foreach ( Core::modules() as $module => $info ) {
 				foreach ( array_keys( $adapter['actions'] ) as $action ) {
@@ -149,13 +151,14 @@ final class Admin {
 		$modules = Core::modules();
 		uksort( $modules, static fn( $a, $b ) => (int) Core::enabled( $b ) <=> (int) Core::enabled( $a ) );
 		$recent   = Entries::recent( 4 );
+		$stages   = Entries::stage_counts();
 		$problems = Entries::count( 'failed' ) + Entries::count( 'unknown' );
 		$forms    = Core::enabled( 'forms' );
 		?>
 		<section class="gvs-card gvs-summary">
 			<div>
 				<span class="gvs-muted"><?php esc_html_e( 'Saved enquiries', 'gv-suite' ); ?></span>
-				<strong><?php echo esc_html( number_format_i18n( Entries::count() ) ); ?></strong>
+				<strong><?php echo esc_html( number_format_i18n( array_sum( $stages ) ) ); ?></strong>
 			</div>
 			<div>
 				<span class="gvs-muted"><?php esc_html_e( 'Notifications to check', 'gv-suite' ); ?></span>
@@ -170,11 +173,22 @@ final class Admin {
 			<section class="gvs-card gvs-start gvs-between">
 				<div>
 					<h2><?php esc_html_e( 'Publish your first form', 'gv-suite' ); ?></h2>
-					<p><?php esc_html_e( 'Choose a contact or quote form and paste its shortcode into a page. Enquiries will appear here.', 'gv-suite' ); ?></p>
+					<p><?php esc_html_e( 'Choose a contact or quote form and add the GV Suite Form block or shortcode to a page. Enquiries will appear here.', 'gv-suite' ); ?></p>
 				</div>
 				<a class="button button-primary" href="<?php echo esc_url( Core::url( 'forms' ) ); ?>"><?php esc_html_e( 'Choose a form', 'gv-suite' ); ?></a>
 			</section>
 		<?php elseif ( $recent ) : ?>
+			<section class="gvs-card">
+				<h2><?php esc_html_e( 'Enquiries by stage', 'gv-suite' ); ?></h2>
+				<div class="gvs-stages">
+					<?php foreach ( Entries::stages() as $stage => $label ) : ?>
+						<a href="<?php echo esc_url( Core::url( 'inbox', [ 'stage' => $stage ] ) ); ?>">
+							<span><?php echo esc_html( $label ); ?></span>
+							<strong><?php echo esc_html( number_format_i18n( $stages[ $stage ] ) ); ?></strong>
+						</a>
+					<?php endforeach; ?>
+				</div>
+			</section>
 			<section class="gvs-card">
 				<div class="gvs-between">
 					<h2><?php esc_html_e( 'Latest enquiries', 'gv-suite' ); ?></h2>

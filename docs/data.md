@@ -2,9 +2,17 @@
 
 ## What the site stores
 
-GV Suite writes each enquiry to the current site's `gv_suite_entries` table using the WordPress table prefix. The record contains a form type, submitted answers, the configured notification recipient, the UTC creation time, notification state, attempt count and last attempt time. Two lookup hashes support duplicate detection and privacy requests. These hashes do not anonymise the record. The database contains the answers in readable form. Restrict access to database backups and disable query logging on production sites.
+GV Suite writes each enquiry to the current site's `gv_suite_entries` table using the WordPress table prefix. The record contains a form type, submitted answers, the configured notification recipient, the UTC creation time, notification state, attempt count and last attempt time. Each row also holds its follow-up stage, a revision counter and the UTC time of the last stage change. A submission from a named form includes its public form ID. Two lookup hashes support duplicate detection and privacy requests. These hashes do not anonymise the record. The database contains the answers in readable form. Restrict access to database backups and disable query logging on production sites.
 
 Only users with `manage_options` can open the inbox in GV Suite. The email sent to the configured recipient contains an admin link that still requires sign-in and permission. GV Suite does not put answers in this email, send a reply to the visitor or enrol them in marketing.
+
+## Finding and following up an enquiry
+
+Use **Enquiries → Exact email** to view requests from one address. Search ignores surrounding whitespace and case. Search uses a POST request and the same email hash as the privacy tools. It creates no new contact record. An address may be shared by several people, so always read the individual enquiry before taking action.
+
+The dashboard counts all retained enquiries by their current stage. Select a stage to open the matching records. On the detail page, choose **New**, **Contacted**, **Booked** or **Closed**, then **Save stage**. Reopen a closed item by selecting another stage. A change records progress only. It never creates a booking or sends a message. If someone else saved a change first, refresh before trying again.
+
+Deleting an entry also removes its follow-up data. Retention runs from the original submission date even for open requests. The privacy export includes the current stage.
 
 ## What a notification status means
 

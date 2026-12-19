@@ -19,6 +19,12 @@ cc5317218651c5aff2a3618a0909288b9d9b4f05d67c90db1fcc398ad74176e4
 
 </details>
 
+## Try it without a WordPress site
+
+[Download the interactive demo](https://github.com/7225cwc9jj-collab/gv-suite-free/raw/refs/heads/main/downloads/gv-suite-free-demo.zip), unzip it and open `index.html`. Leave the simulated email outage on and send a test quote. Find the saved message, then restore the mail service and retry. The browser simulation uses no accounts or remote storage. The enquiry stage selector previews 0.2.0.
+
+[Read the roadmap](ROADMAP.md) · [Pick a first task](https://github.com/7225cwc9jj-collab/gv-suite-free/labels/good%20first%20issue) · [Help test a form](https://github.com/7225cwc9jj-collab/gv-suite-free/issues/1)
+
 ## Publish your first form
 
 1. Upload the **installable plugin ZIP** under **Plugins → Add Plugin → Upload Plugin**. Activate GV Suite on the individual site. For a source checkout, run `python3 tools/build.py` first and use the plugin archive in `dist/`.

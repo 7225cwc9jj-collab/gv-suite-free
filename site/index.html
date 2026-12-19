@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#f7f8ef">
+  <meta name="description" content="Save quote requests and messages in WordPress before email goes out. Try a simulated outage in the GV Suite Free demo. No account required.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' file:; script-src 'self' file:; img-src 'self' file:; base-uri 'none'; form-action 'none'">
+  <title>GV Suite Free · Quote forms and an enquiry inbox for WordPress</title>
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="site.css">
+  <script defer src="demo.js"></script>
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <svg class="definitions" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="icon-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+    <symbol id="icon-external" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="icon-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+    <symbol id="icon-form" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 8h8M8 12h5m-5 4h3"/></symbol>
+    <symbol id="icon-inbox" viewBox="0 0 24 24"><path d="M2 13 6 4h12l4 9v5a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2Zm0 0h6a4 4 0 0 0 8 0h6"/></symbol>
+    <symbol id="icon-reset" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 7m-1-14v7h7"/></symbol>
+    <symbol id="icon-tick" viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></symbol>
+    <symbol id="icon-mail" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
+  </svg>
+  <header class="shell">
+    <a class="brand" href="#top"><img src="mark.svg" width="38" height="38" alt="">GV Suite <span>Free</span></a>
+    <nav aria-label="Main">
+      <a href="#demo">Demo</a>
+      <a href="#features">Features</a>
+      <a href="#setup">Setup</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="button small" href="https://github.com/7225cwc9jj-collab/gv-suite-free">GitHub <svg aria-hidden="true"><use href="#icon-external"/></svg></a>
+  </header>
+  <main id="main">
+    <div class="hero shell">
+      <section class="intro" aria-labelledby="title">
+        <p class="kicker"><span></span> Open source for WordPress</p>
+        <h1 id="title">Keep the quote.<br><em>Even if email fails.</em></h1>
+        <p class="lead">GV Suite Free saves each enquiry in WordPress before it tries to email you. If your mail service goes down, the job details are still in your inbox.</p>
+        <div class="buttons">
+          <a class="button primary" href="https://github.com/7225cwc9jj-collab/gv-suite-free/raw/refs/heads/main/downloads/gv-suite-0.1.0.zip"><svg aria-hidden="true"><use href="#icon-download"/></svg> Download free ZIP</a>
+          <a class="textlink" href="#demo">Try the demo <svg aria-hidden="true"><use href="#icon-arrow"/></svg></a>
+        </div>
+        <p class="caption">v0.1.0 &nbsp; · &nbsp; WordPress 6.6+ &nbsp; · &nbsp; PHP 8.1+</p>
+      </section>
+      <section class="stage" id="demo" aria-labelledby="demo-title" tabindex="-1">
+        <div class="demo-frame">
+          <div class="demo-head">
+            <h2 id="demo-title">Interactive demo</h2>
+            <button type="button" id="reset" disabled><svg aria-hidden="true"><use href="#icon-reset"/></svg> Reset</button>
+          </div>
+          <noscript>Enable JavaScript to try the demo. The plugin download and setup guide work without it.</noscript>
+          <div class="views" role="group" aria-label="Demo view">
+            <button id="quote-switch" aria-pressed="true" aria-controls="quote-view" disabled><svg aria-hidden="true"><use href="#icon-form"/></svg>Quote form</button>
+            <button id="inbox-switch" aria-pressed="false" aria-controls="inbox-view" disabled><svg aria-hidden="true"><use href="#icon-inbox"/></svg>Inbox <span id="counter">0</span></button>
+          </div>
+          <div class="view" id="quote-view">
+            <div class="persona">
+              <span class="avatar" aria-hidden="true">AT</span>
+              <div><strong>Alex Taylor</strong><small>alex@example.com</small></div>
+              <span class="sample">Sample visitor</span>
+            </div>
+            <div class="fields">
+              <label>Vehicle
+                <select id="vehicle">
+                  <option>Ford Ranger</option><option>Toyota Corolla</option><option>Mazda CX-5</option><option>VW Transporter</option>
+                </select>
+              </label>
+              <label>Service
+                <select id="service">
+                  <option>Full detail</option><option>Interior clean</option><option>Paint correction</option><option>Ceramic coating</option>
+                </select>
+              </label>
+            </div>
+            <label for="message">Message <span class="hint">Use sample details only</span></label>
+            <textarea id="message" maxlength="240" rows="2" autocomplete="off" spellcheck="false" required>Could I get a quote and your next available Saturday?</textarea>
+            <label class="outage"><input type="checkbox" id="failure" checked role="switch"><span class="slider"></span> Simulate an email outage</label>
+            <button class="button primary block" id="submit" type="button" disabled>Send test quote <svg aria-hidden="true"><use href="#icon-arrow"/></svg></button>
+          </div>
+          <div class="view" id="inbox-view" hidden>
+            <div id="empty">
+              <svg aria-hidden="true"><use href="#icon-inbox"/></svg>
+              <h3>Your demo inbox is empty</h3>
+              <p>Send a test quote to see what happens during an email outage.</p>
+              <button class="button" id="start">Try a quote <svg aria-hidden="true"><use href="#icon-arrow"/></svg></button>
+            </div>
+            <div id="record" hidden>
+              <label for="entries">Saved enquiries</label>
+              <select id="entries"></select>
+              <div class="result">
+                <span><svg aria-hidden="true"><use href="#icon-tick"/></svg> Saved locally</span>
+                <span id="mail-state"></span>
+              </div>
+              <h3 id="subject"></h3>
+              <p id="body"></p>
+              <label for="status">Enquiry stage <span class="sample" id="preview">v0.2.0 preview</span></label>
+              <select id="status" aria-describedby="preview">
+                <option>New</option><option>Contacted</option><option>Booked</option><option>Closed</option>
+              </select>
+              <button class="button block" id="retry" type="button">Restore mail &amp; retry <svg aria-hidden="true"><use href="#icon-reset"/></svg></button>
+              <p id="accepted" hidden>The mail service accepted the notification. Check the mailbox to confirm delivery.</p>
+            </div>
+          </div>
+          <p id="live" class="sr" role="status"></p>
+        </div>
+        <p class="caption">Browser simulation only. Nothing leaves this page. Refresh to clear.</p>
+      </section>
+    </div>
+    <section class="features" id="features" aria-labelledby="flow-title">
+      <div class="shell">
+        <p class="kicker">Inside the free plugin</p>
+        <h2 id="flow-title">From first message to follow-up.</h2>
+        <div class="flow">
+          <article>
+            <div class="node"><svg aria-hidden="true"><use href="#icon-form"/></svg></div>
+            <h3>Ask for the right details</h3>
+            <p>Choose a contact or vehicle quote form. Change field labels and order, and decide whether vehicle and service details are required.</p>
+          </article>
+          <article>
+            <div class="node"><svg aria-hidden="true"><use href="#icon-inbox"/></svg></div>
+            <h3>Save the enquiry first</h3>
+            <p>Read the full message in your WordPress admin area. Filter by email status, set a retention period and remove records you no longer need.</p>
+          </article>
+          <article>
+            <div class="node"><svg aria-hidden="true"><use href="#icon-mail"/></svg></div>
+            <h3>Know when to retry</h3>
+            <p>Use WordPress mail or a dedicated SMTP service. After a confirmed failure, fix the connection and retry. If the outcome is unclear, retries are blocked to avoid duplicates.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section class="split shell" id="setup" aria-labelledby="setup-title">
+      <div>
+        <p class="kicker">Setup guide</p>
+        <h2 id="setup-title">Your first form <br>in three steps.</h2>
+        <a class="textlink" href="https://github.com/7225cwc9jj-collab/gv-suite-free#publish-your-first-form">Read the full guide <svg aria-hidden="true"><use href="#icon-external"/></svg></a>
+      </div>
+      <ol>
+        <li><h3>Install on a test site</h3>
+          <p>Download the <a href="https://github.com/7225cwc9jj-collab/gv-suite-free/raw/refs/heads/main/downloads/gv-suite-0.1.0.zip">WordPress plugin ZIP</a>. Open <strong>Plugins → Add Plugin → Upload Plugin</strong>, install the ZIP and activate GV Suite on that site.</p>
+        </li>
+        <li><h3>Choose your form</h3>
+          <p>In <strong>GV Suite → Forms</strong>, review the fields and notification address. Add a Shortcode block to a page with one of these lines.</p>
+          <div class="snippets">
+            <code>[gv_form type="quote"]</code>
+            <code>[gv_form type="contact"]</code>
+          </div>
+        </li>
+        <li><h3>Check both inboxes</h3>
+          <p>Exclude the page from full-page caching. Publish it, submit sample details, then check <strong>GV Suite → Enquiries</strong> and your email separately.</p>
+        </li>
+      </ol>
+    </section>
+    <section class="split shell" id="faq" aria-labelledby="faq-title">
+      <div>
+        <p class="kicker">FAQ</p>
+        <h2 id="faq-title">Before you go live.</h2>
+      </div>
+      <div>
+        <details>
+          <summary>Do I need another account?</summary>
+          <p>No. The plugin uses your existing WordPress installation with MySQL or MariaDB. The local inbox needs no GV Web subscription, AI key or separate hosting service. Your own mail provider may charge for its service.</p>
+        </details>
+        <details>
+          <summary>Where do customer details go?</summary>
+          <p>The plugin stores responses in your WordPress database. Its email contains the enquiry type and a link to the admin inbox. Only users with permission to manage site options can open that inbox. The default retention period is 90 days with working WP-Cron. Review your privacy notice, backups and <a href="https://github.com/7225cwc9jj-collab/gv-suite-free/blob/main/docs/data.md">data settings</a> before collecting real enquiries.</p>
+        </details>
+        <details>
+          <summary>Will the demo send an email?</summary>
+          <p>No. It simulates a customer and the administrator inbox in one tab. The real plugin uses your configured notification address. The stage selector is a preview for version 0.2.0 and is absent from the 0.1.0 installer.</p>
+        </details>
+        <details>
+          <summary>How do updates work?</summary>
+          <p>This is an early community release with manual updates. Back up first, check the <a href="https://github.com/7225cwc9jj-collab/gv-suite-free/blob/main/CHANGELOG.md">change log</a>, and test updates on a separate site before replacing your plugin.</p>
+        </details>
+      </div>
+    </section>
+    <section class="contribute shell" id="contribute" aria-labelledby="contribute-title">
+      <div>
+        <p class="kicker">Community</p>
+        <h2 id="contribute-title">Help shape GV Suite.</h2>
+        <p>Try the plugin with your theme, review a translation or improve the setup guide. Please keep customer details and sensitive security reports out of public issues.</p>
+      </div>
+      <div class="actions">
+        <a class="button primary" href="https://github.com/7225cwc9jj-collab/gv-suite-free/issues">Browse issues <svg aria-hidden="true"><use href="#icon-external"/></svg></a>
+        <a class="textlink" href="https://github.com/7225cwc9jj-collab/gv-suite-free/blob/main/CONTRIBUTING.md">Contributor guide <svg aria-hidden="true"><use href="#icon-arrow"/></svg></a>
+      </div>
+    </section>
+  </main>
+  <footer class="shell">
+    <a class="brand" href="#top"><img src="mark.svg" width="30" height="30" alt="">GV Suite <span>Free</span></a>
+    <p>Made by GV Web &nbsp; · &nbsp; <a href="https://github.com/7225cwc9jj-collab/gv-suite-free/blob/main/LICENSE">GPL-2.0-or-later</a></p>
+  </footer>
+</body>
+</html>

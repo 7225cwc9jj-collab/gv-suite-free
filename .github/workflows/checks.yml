@@ -1,0 +1,20 @@
+name: Community checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Syntax and isolated mail tests
+        run: |
+          find gv-suite tests -type f -name '*.php' -print0 | xargs -0 -n1 php -l
+          node --check gv-suite/assets/forms.js
+          php tests/smtp.php
+      - name: Check both archives
+        run: |
+          python3 tests/build_test.py
+          python3 tools/build.py

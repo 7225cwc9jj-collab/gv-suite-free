@@ -1,0 +1,100 @@
+/* SPDX-License-Identifier: GPL-2.0-or-later */
+.gvs-form, .gvs-form .gvs-fields, .gvs-form .gvs-control {
+	display: grid;
+	min-width: 0;
+	grid-template-columns: minmax(0, 1fr);
+	gap: 1em;
+	overflow-wrap: anywhere;
+}
+.gvs-form {
+	box-sizing: border-box;
+	max-width: 100%;
+	border: 0;
+	padding: 0;
+}
+.gvs-form .gvs-trap, .gvs-form-editor .gvs-copy[hidden] {
+	display: none;
+}
+.gvs-form .gvs-control {
+	gap: .4em;
+}
+.gvs-form .gvs-control label {
+	font-weight: 600;
+}
+.gvs-form .gvs-control small {
+	font-weight: 400;
+}
+.gvs-form .gvs-control :is(input, textarea) {
+	box-sizing: border-box;
+	width: 100%;
+	min-width: 0;
+	margin: 0;
+	padding: .65em .8em;
+	border: 1px solid #798698;
+	border-radius: .4em;
+	background-color: #fff;
+	color: #1a2636;
+	font: inherit;
+	line-height: 1.5;
+}
+.gvs-form .gvs-control textarea {
+	resize: vertical;
+}
+.gvs-form button[type="submit"] {
+	justify-self: start;
+	padding: .75em 1.25em;
+	border-radius: .4em;
+	border: 1px solid transparent;
+	background-color: #12584f;
+	color: #fff;
+	font: inherit;
+	font-weight: 600;
+	cursor: pointer;
+}
+.gvs-form button[type="submit"]:enabled:hover {
+	background-color: #0b3d37;
+}
+.gvs-form :disabled {
+	cursor: default;
+	opacity: .85;
+}
+.gvs-form :is(input, textarea, button, a):focus-visible {
+	outline: 3px solid #2879bb;
+	outline-offset: 3px;
+}
+.gvs-form .gvs-privacy {
+	margin: 0;
+	font-size: .9em;
+	line-height: 1.5;
+}
+.gvs-form .gvs-control [aria-invalid="true"] {
+	border: 2px solid #ac2437;
+}
+.gvs-form .gvs-field-error, .gvs-form .gvs-form-error, .gvs-form.gvs-confirmation {
+	background: #ffedef;
+	color: #84182a;
+	padding: .65em 1em;
+	border-inline-start: .25em solid currentColor;
+}
+.gvs-form.gvs-confirmation {
+	background: #e7f7ef;
+	color: #104e39;
+}
+.gvs-form-editor .gvs-editor-field {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(5em, auto);
+	align-items: end;
+	gap: .5em 1em;
+}
+.gvs-form-editor .gvs-requirement {
+	grid-column: 1 / -1;
+}
+.gvs-form-editor .gvs-editor-field input[type="text"], .gvs-form-editor .gvs-editor-field select {
+	min-width: 0;
+	width: 100%;
+	max-width: 100%;
+}
+.gvs-form-editor .gvs-row input[readonly] {
+	font-family: monospace;
+	max-width: 100%;
+}

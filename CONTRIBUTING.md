@@ -4,7 +4,7 @@ Start from this free source tree. Create a small change with an example of the b
 
 ## Your first contribution
 
-Browse the [open tasks](ROADMAP.md#help-wanted-today). You can contribute without writing code. Try the task on a test site or in the [browser demo](site/), state which one you used and leave a short report on the issue. Include the exact steps and result. A report that confirms something works is valuable too.
+Browse the [open tasks](ROADMAP.md#help-wanted-today). You can contribute without writing code. Try the task on a test site or in the [browser demo](https://github.com/7225cwc9jj-collab/gv-suite-free/tree/main/site), state which one you used and leave a short report on the issue. Include the exact steps and result. A report that confirms something works is valuable too.
 
 For code or documentation, comment on an issue to coordinate, fork the repository, create a branch from the relevant version and submit a small pull request linked to the issue. Include a failing case and the result after your change when fixing a bug. A maintainer will check the steps, review privacy and compatibility, and explain the decision on the issue. If you want credit, specify your public handle.
 

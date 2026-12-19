@@ -8,8 +8,8 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-19T13:40:29+00:00\n"
-"Project-Id-Version: GV Suite 0.1.0\n"
+"POT-Creation-Date: 2026-12-19T22:24:03+00:00\n"
+"Project-Id-Version: GV Suite 0.2.0\n"
 "Report-Msgid-Bugs-To: \n"
 "X-Domain: gv-suite\n"
 "X-Generator: WP-CLI 3.0.1\n"
@@ -34,161 +34,194 @@ msgid "Dashboard"
 msgstr ""
 
 #: includes/Admin.php:31
-#: includes/Admin.php:97
+#: includes/Admin.php:99
 msgid "Administrator access is required."
 msgstr ""
 
-#: includes/Admin.php:81
+#: includes/Admin.php:83
 msgid "Settings saved."
 msgstr ""
 
-#: includes/Admin.php:82
+#: includes/Admin.php:84
 msgid "The change could not be saved. Review the settings and try again."
 msgstr ""
 
-#: includes/Admin.php:83
+#: includes/Admin.php:85
 msgid "Module updated. Your settings and enquiries are still here."
 msgstr ""
 
-#: includes/Admin.php:99
+#: includes/Admin.php:101
 msgid "Overview"
 msgstr ""
 
-#: includes/Admin.php:101
+#: includes/Admin.php:103
 #: includes/Core.php:29
 msgid "Forms"
 msgstr ""
 
-#: includes/Admin.php:103
-#: includes/Entries.php:400
+#: includes/Admin.php:105
+#: includes/Entries.php:473
 msgid "Enquiries"
 msgstr ""
 
-#: includes/Admin.php:105
-#: includes/Admin.php:217
+#: includes/Admin.php:107
+#: includes/Admin.php:231
 msgid "Email setup"
 msgstr ""
 
-#: includes/Admin.php:107
+#: includes/Admin.php:109
 msgid "Settings"
 msgstr ""
 
-#: includes/Admin.php:117
+#: includes/Admin.php:119
 msgid "GV Suite navigation"
 msgstr ""
 
-#: includes/Admin.php:157
+#: includes/Admin.php:160
 msgid "Saved enquiries"
 msgstr ""
 
-#: includes/Admin.php:161
+#: includes/Admin.php:164
 msgid "Notifications to check"
 msgstr ""
 
-#: includes/Admin.php:165
+#: includes/Admin.php:168
 msgid "Email route"
 msgstr ""
 
-#: includes/Admin.php:172
+#: includes/Admin.php:175
 msgid "Publish your first form"
 msgstr ""
 
-#: includes/Admin.php:173
-msgid "Choose a contact or quote form and paste its shortcode into a page. Enquiries will appear here."
+#: includes/Admin.php:176
+msgid "Choose a contact or quote form and add the GV Suite Form block or shortcode to a page. Enquiries will appear here."
 msgstr ""
 
-#: includes/Admin.php:175
-#: includes/Forms.php:147
+#: includes/Admin.php:178
+#: includes/Block.php:55
+#: includes/Forms.php:244
 msgid "Choose a form"
 msgstr ""
 
-#: includes/Admin.php:180
+#: includes/Admin.php:182
+msgid "Enquiries by stage"
+msgstr ""
+
+#: includes/Admin.php:194
 msgid "Latest enquiries"
 msgstr ""
 
-#: includes/Admin.php:181
+#: includes/Admin.php:195
 msgid "View all enquiries"
 msgstr ""
 
-#: includes/Admin.php:189
+#: includes/Admin.php:203
 msgid "Quote"
 msgstr ""
 
-#: includes/Admin.php:189
-#: includes/Forms.php:40
+#: includes/Admin.php:203
+#: includes/Forms.php:47
 msgid "Contact"
 msgstr ""
 
-#: includes/Admin.php:197
+#: includes/Admin.php:211
 msgid "Modules"
 msgstr ""
 
-#: includes/Admin.php:208
+#: includes/Admin.php:222
 msgid "Active"
 msgstr ""
 
-#: includes/Admin.php:208
+#: includes/Admin.php:222
 msgid "Off"
 msgstr ""
 
-#: includes/Admin.php:217
+#: includes/Admin.php:231
 msgid "Edit forms"
 msgstr ""
 
-#: includes/Admin.php:220
+#: includes/Admin.php:234
 msgid "Turn off"
 msgstr ""
 
-#: includes/Admin.php:220
+#: includes/Admin.php:234
 msgid "Turn on"
 msgstr ""
 
-#: includes/Admin.php:231
+#: includes/Admin.php:245
 msgid "Automatic"
 msgstr ""
 
-#: includes/Admin.php:231
+#: includes/Admin.php:245
 msgid "Light"
 msgstr ""
 
-#: includes/Admin.php:231
+#: includes/Admin.php:245
 msgid "Dark"
 msgstr ""
 
-#: includes/Admin.php:238
+#: includes/Admin.php:252
 msgid "Appearance"
 msgstr ""
 
-#: includes/Admin.php:239
+#: includes/Admin.php:253
 msgid "Automatic follows your device. This choice only affects your GV Suite dashboard on this site."
 msgstr ""
 
-#: includes/Admin.php:241
+#: includes/Admin.php:255
 msgid "Dashboard appearance"
 msgstr ""
 
-#: includes/Admin.php:248
+#: includes/Admin.php:262
 msgid "GV Connect and GV AI"
 msgstr ""
 
-#: includes/Admin.php:250
+#: includes/Admin.php:264
 msgid "No external providers are installed. Forms and email work independently. You can add a provider with a separate WordPress plugin."
 msgstr ""
 
-#: includes/Admin.php:252
+#: includes/Admin.php:266
 msgid "Allow individual actions for each module on this site. Leave them unchecked to keep access off. Paused modules cannot run actions."
 msgstr ""
 
-#: includes/Admin.php:256
+#: includes/Admin.php:270
 msgid "Configured"
 msgstr ""
 
-#: includes/Admin.php:256
+#: includes/Admin.php:270
 msgid "Unavailable. Check the provider settings or remove access."
 msgstr ""
 
-#: includes/Admin.php:272
+#: includes/Admin.php:286
 msgid "Save settings"
+msgstr ""
+
+#: includes/Block.php:29
+#: includes/Block.php:52
+msgid "GV Suite Form"
+msgstr ""
+
+#: includes/Block.php:30
+#: includes/Block.php:53
+msgid "Show a contact or quote form on a page or post."
+msgstr ""
+
+#: includes/Block.php:54
+#: includes/Entries.php:304
+#: includes/Entries.php:501
+msgid "Form"
+msgstr ""
+
+#: includes/Block.php:56
+msgid "Forms are unavailable. Your selection is saved and the page will hide the form."
+msgstr ""
+
+#: includes/Block.php:57
+msgid "The selected form is unavailable. Restore it or choose another form."
+msgstr ""
+
+#: includes/Block.php:58
+msgid "Test the form on the published page. Sending is disabled in the editor."
 msgstr ""
 
 #: includes/Connect.php:48
@@ -231,423 +264,531 @@ msgstr ""
 msgid "Test notifications or choose a dedicated SMTP connection. When off, forms use WordPress mail."
 msgstr ""
 
-#: includes/Core.php:83
+#: includes/Core.php:85
 msgid "GV Suite has paused forms. Check database permissions and reactivate the plugin to finish setting up storage."
 msgstr ""
 
-#: includes/Entries.php:63
-#: includes/Entries.php:70
-#: includes/Entries.php:268
+#: includes/Entries.php:68
+#: includes/Entries.php:75
+#: includes/Entries.php:315
 msgid "GV Suite enquiries"
 msgstr ""
 
-#: includes/Entries.php:91
-#: includes/Forms.php:316
+#: includes/Entries.php:96
+#: includes/Forms.php:456
 msgid "We could not save your enquiry. Please try again."
 msgstr ""
 
-#: includes/Entries.php:236
+#: includes/Entries.php:179
+msgid "New"
+msgstr ""
+
+#: includes/Entries.php:180
+msgid "Contacted"
+msgstr ""
+
+#: includes/Entries.php:181
+msgid "Booked"
+msgstr ""
+
+#: includes/Entries.php:182
+msgid "Closed"
+msgstr ""
+
+#: includes/Entries.php:281
 msgid "Name"
 msgstr ""
 
-#: includes/Entries.php:237
+#: includes/Entries.php:282
+msgid "Form ID"
+msgstr ""
+
+#: includes/Entries.php:283
 msgid "Email"
 msgstr ""
 
-#: includes/Entries.php:238
+#: includes/Entries.php:284
 msgid "Vehicle"
 msgstr ""
 
-#: includes/Entries.php:239
+#: includes/Entries.php:285
 msgid "Service"
 msgstr ""
 
-#: includes/Entries.php:240
-#: includes/Forms.php:52
+#: includes/Entries.php:286
+#: includes/Forms.php:88
 msgid "Message"
 msgstr ""
 
-#: includes/Entries.php:252
+#: includes/Entries.php:298
 msgid "Could not read GV Suite enquiries. Please retry the export."
 msgstr ""
 
-#: includes/Entries.php:258
-#: includes/Entries.php:419
-msgid "Form"
+#: includes/Entries.php:305
+#: includes/Entries.php:478
+#: includes/Entries.php:502
+#: includes/Entries.php:608
+msgid "Stage"
 msgstr ""
 
-#: includes/Entries.php:259
+#: includes/Entries.php:306
 msgid "Submitted (UTC)"
 msgstr ""
 
-#: includes/Entries.php:285
+#: includes/Entries.php:332
 msgid "Could not remove GV Suite enquiries. Please retry erasure."
 msgstr ""
 
-#: includes/Entries.php:292
+#: includes/Entries.php:339
 msgid "Pending"
 msgstr ""
 
-#: includes/Entries.php:293
+#: includes/Entries.php:340
 msgid "Sending"
 msgstr ""
 
-#: includes/Entries.php:294
+#: includes/Entries.php:341
 msgid "Handed to mailer"
 msgstr ""
 
-#: includes/Entries.php:295
+#: includes/Entries.php:342
 msgid "Failed"
 msgstr ""
 
-#: includes/Entries.php:296
+#: includes/Entries.php:343
 msgid "Outcome unknown"
 msgstr ""
 
-#: includes/Entries.php:301
+#: includes/Entries.php:348
 msgid "Quote request"
 msgstr ""
 
-#: includes/Entries.php:301
+#: includes/Entries.php:348
 msgid "Contact form"
 msgstr ""
 
-#: includes/Entries.php:310
+#: includes/Entries.php:357
+msgid "Enquiry stage saved."
+msgstr ""
+
+#: includes/Entries.php:358
+msgid "No change saved. Check the current stage and try again if needed."
+msgstr ""
+
+#: includes/Entries.php:359
 msgid "Enquiry deleted."
 msgstr ""
 
-#: includes/Entries.php:311
+#: includes/Entries.php:360
 msgid "Retention settings saved."
 msgstr ""
 
-#: includes/Entries.php:312
+#: includes/Entries.php:361
 msgid "The mailer accepted the notification."
 msgstr ""
 
-#: includes/Entries.php:313
+#: includes/Entries.php:362
 msgid "The retry failed. Check your email setup before retrying."
 msgstr ""
 
-#: includes/Entries.php:314
+#: includes/Entries.php:363
 msgid "The outcome is uncertain. Check your mail provider before taking further action."
 msgstr ""
 
-#: includes/Entries.php:315
+#: includes/Entries.php:364
 msgid "No change was made. Refresh the enquiry and check its notification status."
 msgstr ""
 
-#: includes/Entries.php:316
+#: includes/Entries.php:365
 msgid "Could not save changes. Check the values and try again."
 msgstr ""
 
-#: includes/Entries.php:328
+#: includes/Entries.php:377
 msgid "You cannot change these enquiries."
 msgstr ""
 
-#: includes/Entries.php:404
-#: includes/Entries.php:421
-#: includes/Entries.php:514
+#: includes/Entries.php:458
+msgid "Enter a complete email address."
+msgstr ""
+
+#: includes/Entries.php:459
+#: includes/Entries.php:492
+#: includes/Entries.php:537
+msgid "Clear filter"
+msgstr ""
+
+#: includes/Entries.php:476
+msgid "Exact email"
+msgstr ""
+
+#: includes/Entries.php:480
+msgid "All stages"
+msgstr ""
+
+#: includes/Entries.php:483
+#: includes/Entries.php:504
+#: includes/Entries.php:617
 msgid "Notification"
 msgstr ""
 
-#: includes/Entries.php:406
+#: includes/Entries.php:485
 msgid "All statuses"
 msgstr ""
 
-#: includes/Entries.php:411
+#: includes/Entries.php:490
 msgid "Filter"
 msgstr ""
 
-#: includes/Entries.php:415
+#: includes/Entries.php:497
 msgid "Enquiry list"
 msgstr ""
 
-#: includes/Entries.php:418
+#: includes/Entries.php:500
 msgid "From"
 msgstr ""
 
-#: includes/Entries.php:420
+#: includes/Entries.php:503
 msgid "Received"
 msgstr ""
 
-#: includes/Entries.php:427
+#: includes/Entries.php:510
 msgid "View enquiry"
 msgstr ""
 
-#: includes/Entries.php:439
+#: includes/Entries.php:523
 msgid "Enquiry pages"
 msgstr ""
 
-#: includes/Entries.php:441
+#: includes/Entries.php:525
 msgid "Previous"
 msgstr ""
 
 #. translators: 1: current page, 2: total number of pages.
-#: includes/Entries.php:445
+#: includes/Entries.php:529
 #, php-format
 msgid "Page %1$s of %2$s"
 msgstr ""
 
-#: includes/Entries.php:448
+#: includes/Entries.php:532
 msgid "Next"
 msgstr ""
 
-#: includes/Entries.php:453
-msgid "No enquiries match this status."
+#: includes/Entries.php:537
+msgid "No enquiries match these filters."
 msgstr ""
 
-#: includes/Entries.php:453
-msgid "Clear filter"
-msgstr ""
-
-#: includes/Entries.php:455
+#: includes/Entries.php:539
 msgid "Your first enquiry will appear here when someone submits a form."
 msgstr ""
 
-#: includes/Entries.php:457
+#: includes/Entries.php:541
 msgid "Set up a form"
 msgstr ""
 
-#: includes/Entries.php:462
+#: includes/Entries.php:546
 msgid "Data retention"
 msgstr ""
 
-#: includes/Entries.php:463
+#: includes/Entries.php:547
 msgid "WordPress removes older enquiries during scheduled cleanup, even when Forms is off. Shortening this period can permanently delete existing entries."
 msgstr ""
 
-#: includes/Entries.php:466
+#: includes/Entries.php:550
 msgid "Keep enquiries for"
 msgstr ""
 
 #. translators: %s: number of days to keep an enquiry.
-#: includes/Entries.php:472
+#: includes/Entries.php:556
 #, php-format
 msgid "%s day"
 msgid_plural "%s days"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/Entries.php:472
+#: includes/Entries.php:556
 msgid "Until deleted manually"
 msgstr ""
 
-#: includes/Entries.php:477
+#: includes/Entries.php:561
 msgid "Save retention"
 msgstr ""
 
-#: includes/Entries.php:479
+#: includes/Entries.php:563
 msgid "For a verified visitor request, use Export Personal Data or Erase Personal Data under WordPress Tools."
 msgstr ""
 
-#: includes/Entries.php:487
+#: includes/Entries.php:577
 msgid "Back to enquiries"
 msgstr ""
 
-#: includes/Entries.php:489
+#: includes/Entries.php:579
 msgid "This enquiry is no longer available."
 msgstr ""
 
-#: includes/Entries.php:495
+#: includes/Entries.php:585
 msgid "The mailer accepted the notification. Check with your mail provider for delivery details."
 msgstr ""
 
-#: includes/Entries.php:496
+#: includes/Entries.php:586
 msgid "Check the recipient and email setup before retrying. The retry uses the original recipient and your current mail settings."
 msgstr ""
 
-#: includes/Entries.php:497
+#: includes/Entries.php:587
 msgid "Your mail provider may have accepted this message. Check its logs. Retries are blocked to avoid sending twice."
 msgstr ""
 
-#: includes/Entries.php:498
+#: includes/Entries.php:588
 msgid "Refresh this page in a few minutes to check progress."
 msgstr ""
 
-#: includes/Entries.php:517
+#: includes/Entries.php:604
+msgid "Follow-up"
+msgstr ""
+
+#: includes/Entries.php:605
+msgid "For your records only. Changing this stage leaves the calendar and email untouched."
+msgstr ""
+
+#: includes/Entries.php:610
+msgid "Save stage"
+msgstr ""
+
+#: includes/Entries.php:613
+msgid "Last updated"
+msgstr ""
+
+#: includes/Entries.php:620
 msgid "Recipient"
 msgstr ""
 
-#: includes/Entries.php:520
+#: includes/Entries.php:623
 msgid "Last attempt"
 msgstr ""
 
-#: includes/Entries.php:526
+#: includes/Entries.php:629
 msgid "Retry notification"
 msgstr ""
 
-#: includes/Entries.php:528
+#: includes/Entries.php:631
 msgid "Check email setup"
 msgstr ""
 
-#: includes/Entries.php:534
+#: includes/Entries.php:637
 msgid "Delete enquiry"
 msgstr ""
 
-#: includes/Entries.php:537
+#: includes/Entries.php:640
 msgid "I understand this will permanently delete the enquiry and its notification record."
 msgstr ""
 
-#: includes/Entries.php:538
+#: includes/Entries.php:641
 msgid "Delete permanently"
 msgstr ""
 
-#: includes/Forms.php:40
-#: includes/Forms.php:384
+#: includes/Forms.php:47
+#: includes/Forms.php:534
 msgid "Request a quote"
 msgstr ""
 
-#: includes/Forms.php:45
+#: includes/Forms.php:81
 msgid "Your name"
 msgstr ""
 
-#: includes/Forms.php:46
+#: includes/Forms.php:82
 msgid "Email address"
 msgstr ""
 
-#: includes/Forms.php:49
+#: includes/Forms.php:85
 msgid "Vehicle make and model"
 msgstr ""
 
-#: includes/Forms.php:50
+#: includes/Forms.php:86
 msgid "Service needed"
 msgstr ""
 
-#: includes/Forms.php:79
+#: includes/Forms.php:116
 msgid "Form saved. Pages using its shortcode now use these settings."
 msgstr ""
 
-#: includes/Forms.php:80
+#: includes/Forms.php:117
+msgid "Form created. Review the notification address before publishing its shortcode."
+msgstr ""
+
+#: includes/Forms.php:118
+msgid "Choose an unused form name of up to 60 characters and a valid source form."
+msgstr ""
+
+#: includes/Forms.php:119
+msgid "The form changed while you were editing. Review the latest settings and try again."
+msgstr ""
+
+#: includes/Forms.php:120
 msgid "No changes saved. Check the notification address, enter every label and use each position once."
 msgstr ""
 
-#: includes/Forms.php:81
+#: includes/Forms.php:121
 msgid "WordPress could not save the form. Please try again."
 msgstr ""
 
-#: includes/Forms.php:88
+#: includes/Forms.php:128
 msgid "You cannot change these settings."
 msgstr ""
 
-#: includes/Forms.php:159
-msgid "Edit the labels and choose a position for each field. Existing enquiries keep their original answers."
+#: includes/Forms.php:248
+msgid "(paused)"
 msgstr ""
 
-#: includes/Forms.php:168
-msgid "Position"
-msgstr ""
-
-#: includes/Forms.php:180
-msgid "Required"
-msgstr ""
-
-#: includes/Forms.php:187
-msgid "Notification email"
-msgstr ""
-
-#: includes/Forms.php:190
-msgid "Leave blank to notify the site administrator. Only site administrators can read the enquiry in the inbox."
-msgstr ""
-
-#: includes/Forms.php:191
-msgid "Save form"
-msgstr ""
-
-#: includes/Forms.php:195
-msgid "Add to a page"
-msgstr ""
-
-#: includes/Forms.php:196
-msgid "Paste this into a Shortcode block in a page or post."
-msgstr ""
-
-#: includes/Forms.php:198
-msgid "Form shortcode"
-msgstr ""
-
-#: includes/Forms.php:199
-msgid "Copied"
-msgstr ""
-
-#: includes/Forms.php:199
-msgid "Shortcode selected. Copy it with your keyboard."
-msgstr ""
-
-#: includes/Forms.php:199
-msgid "Copy shortcode"
-msgstr ""
-
-#: includes/Forms.php:204
-msgid "Preview"
-msgstr ""
-
-#: includes/Forms.php:205
-msgid "Sending is disabled in the preview. Save your changes to update the live form."
-msgstr ""
-
-#: includes/Forms.php:245
-msgid "Thank you. Your enquiry has been saved."
+#: includes/Forms.php:251
+msgid "Open form"
 msgstr ""
 
 #: includes/Forms.php:254
+msgid "Create a form"
+msgstr ""
+
+#: includes/Forms.php:258
+msgid "The name is public. Each form gets its own shortcode. We copy the saved fields and use the site administrator as the initial recipient."
+msgstr ""
+
+#: includes/Forms.php:261
+msgid "Form name"
+msgstr ""
+
+#: includes/Forms.php:265
+msgid "Copy fields from"
+msgstr ""
+
+#: includes/Forms.php:272
+msgid "Create form"
+msgstr ""
+
+#: includes/Forms.php:284
+msgid "Edit the labels and choose a position for each field. Existing enquiries keep their original answers."
+msgstr ""
+
+#: includes/Forms.php:293
+msgid "Position"
+msgstr ""
+
+#: includes/Forms.php:305
+msgid "Required"
+msgstr ""
+
+#: includes/Forms.php:312
+msgid "Notification email"
+msgstr ""
+
+#: includes/Forms.php:315
+msgid "Leave blank to notify the site administrator. Only site administrators can read the enquiry in the inbox."
+msgstr ""
+
+#: includes/Forms.php:319
+msgid "Pause this form on all pages and keep its settings and enquiries"
+msgstr ""
+
+#: includes/Forms.php:322
+msgid "Save form"
+msgstr ""
+
+#: includes/Forms.php:326
+msgid "Add to a page"
+msgstr ""
+
+#: includes/Forms.php:328
+msgid "This form is paused. Clear the pause checkbox and save to display it again."
+msgstr ""
+
+#: includes/Forms.php:330
+msgid "Choose this form in a GV Suite Form block or paste the code below into a Shortcode block."
+msgstr ""
+
+#: includes/Forms.php:333
+msgid "Form shortcode"
+msgstr ""
+
+#: includes/Forms.php:334
+msgid "Copied"
+msgstr ""
+
+#: includes/Forms.php:334
+msgid "Shortcode selected. Copy it with your keyboard."
+msgstr ""
+
+#: includes/Forms.php:334
+msgid "Copy shortcode"
+msgstr ""
+
+#: includes/Forms.php:339
+msgid "Preview"
+msgstr ""
+
+#: includes/Forms.php:340
+msgid "Sending is disabled in the preview. Save your changes to update the live form."
+msgstr ""
+
+#: includes/Forms.php:382
+msgid "Thank you. Your enquiry has been saved."
+msgstr ""
+
+#: includes/Forms.php:391
 msgid "Leave this field blank"
 msgstr ""
 
-#: includes/Forms.php:259
+#: includes/Forms.php:396
 msgid "Check the highlighted fields and try again."
 msgstr ""
 
-#: includes/Forms.php:276
+#: includes/Forms.php:413
 msgid "We could not verify this form. Please try again."
 msgstr ""
 
-#: includes/Forms.php:286
+#: includes/Forms.php:423
 msgid "Enter a shorter text value."
 msgstr ""
 
-#: includes/Forms.php:298
+#: includes/Forms.php:435
 msgid "Enter a valid email address."
 msgstr ""
 
-#: includes/Forms.php:302
+#: includes/Forms.php:439
 msgid "Complete this field."
 msgstr ""
 
 #. translators: %d is the maximum field length.
-#: includes/Forms.php:305
+#: includes/Forms.php:442
 #, php-format
 msgid "Use %d characters or fewer."
 msgstr ""
 
-#: includes/Forms.php:312
+#: includes/Forms.php:452
 msgid "This form is temporarily unavailable. Please contact the site another way."
 msgstr ""
 
-#: includes/Forms.php:314
+#: includes/Forms.php:454
 msgid "Too many enquiries from this connection. Please wait 10 minutes and try again."
 msgstr ""
 
-#: includes/Forms.php:348
+#: includes/Forms.php:498
 msgid "(optional)"
 msgstr ""
 
 #. translators: %d is the number of days before scheduled deletion.
-#: includes/Forms.php:375
+#: includes/Forms.php:525
 #, php-format
 msgid "This site stores your enquiry to respond and schedules deletion after %d day."
 msgid_plural "This site stores your enquiry to respond and schedules deletion after %d days."
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/Forms.php:378
+#: includes/Forms.php:528
 msgid "This site stores your enquiry to respond and keeps it until an administrator deletes it."
 msgstr ""
 
-#: includes/Forms.php:381
+#: includes/Forms.php:531
 msgid "Privacy policy"
 msgstr ""
 
-#: includes/Forms.php:384
+#: includes/Forms.php:534
 msgid "Send enquiry"
 msgstr ""
 
@@ -664,7 +805,7 @@ msgid "SMTP needs setup"
 msgstr ""
 
 #: includes/Mail.php:37
-#: includes/Mail.php:210
+#: includes/Mail.php:211
 msgid "Choose an email service"
 msgstr ""
 
@@ -684,114 +825,114 @@ msgstr ""
 msgid "You cannot perform this email action."
 msgstr ""
 
-#: includes/Mail.php:177
+#: includes/Mail.php:178
 msgid "GV Suite email test"
 msgstr ""
 
-#: includes/Mail.php:178
+#: includes/Mail.php:179
 msgid "You requested this email to test enquiry notifications in GV Suite."
 msgstr ""
 
-#: includes/Mail.php:188
+#: includes/Mail.php:189
 msgid "Email service saved. Send a test to check it."
 msgstr ""
 
-#: includes/Mail.php:189
+#: includes/Mail.php:190
 msgid "WordPress could not save your email service. Try again."
 msgstr ""
 
-#: includes/Mail.php:190
+#: includes/Mail.php:191
 msgid "Choose WordPress mail or finish setting up SMTP first."
 msgstr ""
 
-#: includes/Mail.php:191
+#: includes/Mail.php:192
 msgid "The mail service accepted the test. Check your inbox and spam folder to confirm delivery."
 msgstr ""
 
-#: includes/Mail.php:192
+#: includes/Mail.php:193
 msgid "The test failed. Check your WordPress account email and mail service settings."
 msgstr ""
 
-#: includes/Mail.php:193
+#: includes/Mail.php:194
 msgid "The mail service did not confirm the result. Check your inbox and your provider’s activity before testing again."
 msgstr ""
 
-#: includes/Mail.php:204
+#: includes/Mail.php:205
 msgid "Enquiry notifications"
 msgstr ""
 
-#: includes/Mail.php:205
+#: includes/Mail.php:206
 msgid "Each notification includes the enquiry type and a link to the inbox. Visitor details stay in WordPress."
 msgstr ""
 
-#: includes/Mail.php:213
+#: includes/Mail.php:214
 msgid "Use WordPress mail"
 msgstr ""
 
-#: includes/Mail.php:214
+#: includes/Mail.php:215
 msgid "Use the same mail service as the rest of this site."
 msgstr ""
 
-#: includes/Mail.php:218
+#: includes/Mail.php:219
 msgid "Use custom SMTP"
 msgstr ""
 
-#: includes/Mail.php:219
+#: includes/Mail.php:220
 msgid "Send only GV Suite notifications through a separate encrypted connection."
 msgstr ""
 
-#: includes/Mail.php:222
+#: includes/Mail.php:223
 msgid "Notifications cannot be sent. Choose WordPress mail or check the SMTP setup."
 msgstr ""
 
-#: includes/Mail.php:225
+#: includes/Mail.php:226
 msgid "How to set up SMTP"
 msgstr ""
 
-#: includes/Mail.php:226
+#: includes/Mail.php:227
 msgid "Ask your site operator to enable OpenSSL and define these settings in wp-config.php."
 msgstr ""
 
-#: includes/Mail.php:228
+#: includes/Mail.php:229
 msgid "one fully qualified server name"
 msgstr ""
 
-#: includes/Mail.php:231
+#: includes/Mail.php:232
 msgid "authorised sender email"
 msgstr ""
 
-#: includes/Mail.php:232
+#: includes/Mail.php:233
 msgid "587 for STARTTLS by default or 465 for implicit TLS"
 msgstr ""
 
-#: includes/Mail.php:234
+#: includes/Mail.php:235
 msgid "required site ID"
 msgstr ""
 
-#: includes/Mail.php:237
+#: includes/Mail.php:238
 msgid "Save the service here after setup. GV Suite never stores SMTP credentials in the database."
 msgstr ""
 
-#: includes/Mail.php:240
+#: includes/Mail.php:241
 msgid "Save email service"
 msgstr ""
 
-#: includes/Mail.php:245
+#: includes/Mail.php:246
 msgid "Test email"
 msgstr ""
 
-#: includes/Mail.php:248
+#: includes/Mail.php:249
 msgid "Send one test to your WordPress account email using the saved service. Save any changes first."
 msgstr ""
 
-#: includes/Mail.php:252
+#: includes/Mail.php:253
 msgid "Send me a test"
 msgstr ""
 
-#: includes/Mail.php:254
+#: includes/Mail.php:255
 msgid "The service can accept a message even if it never arrives. Check your inbox and spam folder."
 msgstr ""
 
-#: includes/Mail.php:255
+#: includes/Mail.php:256
 msgid "View enquiry status"
 msgstr ""

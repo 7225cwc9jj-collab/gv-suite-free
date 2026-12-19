@@ -151,17 +151,17 @@ final class Mail {
 		return $mail->send() ? 'handed' : $smtp->outcome;
 	}
 
-	private static function authorise( string $action ): void {
+	private static function authorise(): void {
 		if ( ! current_user_can( 'manage_options' ) || ! Core::enabled( 'mail' )
-			|| 'POST' !== ( $_SERVER['REQUEST_METHOD'] ?? '' ) || ! is_string( $_POST['_wpnonce'] ?? null ) ) {
+			|| 'POST' !== ( isset( $_SERVER['REQUEST_METHOD'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REQUEST_METHOD'] ) ) : '' ) || ! is_string( $_POST['_wpnonce'] ?? null ) ) {
 			wp_die( esc_html__( 'You cannot perform this email action.', 'gv-suite' ), '', [ 'response' => 403 ] );
 		}
-		check_admin_referer( $action . '_' . get_current_blog_id() );
 	}
 
 	public static function save(): void {
-		self::authorise( 'gv_suite_mail_save' );
-		$value = is_string( $_POST['transport'] ?? null ) ? wp_unslash( $_POST['transport'] ) : '';
+		self::authorise();
+		check_admin_referer( 'gv_suite_mail_save_' . get_current_blog_id() );
+		$value = is_string( $_POST['transport'] ?? null ) ? sanitize_key( wp_unslash( $_POST['transport'] ) ) : '';
 		if ( ! in_array( $value, [ 'wp', 'smtp' ], true ) || ( 'smtp' === $value && ! self::smtp_ready() ) ) {
 			Core::back( 'mail', 'mail_invalid' );
 		}
@@ -170,7 +170,8 @@ final class Mail {
 	}
 
 	public static function test(): void {
-		self::authorise( 'gv_suite_mail_test' );
+		self::authorise();
+		check_admin_referer( 'gv_suite_mail_test_' . get_current_blog_id() );
 		try {
 			$outcome = self::deliver(
 				wp_get_current_user()->user_email,

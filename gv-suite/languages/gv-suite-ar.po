@@ -4,14 +4,14 @@ msgid ""
 msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Content-Type: text/plain; charset=UTF-8\n"
-"Language-Team: Arabic\n"
 "Language: ar\n"
-"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 && n%100<=99 ? 4 : 5);\n"
+"Language-Team: Arabic\n"
 "Last-Translator: GV Suite contributors\n"
 "MIME-Version: 1.0\n"
-"PO-Revision-Date: 2026-12-20 00:00+1100\n"
-"POT-Creation-Date: 2026-12-19T13:40:29+00:00\n"
-"Project-Id-Version: GV Suite 0.1.0\n"
+"PO-Revision-Date: 2026-12-19T22:24:03+00:00\n"
+"POT-Creation-Date: 2026-12-19T22:24:03+00:00\n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 && n%100<=99 ? 4 : 5);\n"
+"Project-Id-Version: GV Suite 0.2.0\n"
 "Report-Msgid-Bugs-To: \n"
 "X-Domain: gv-suite\n"
 "X-Generator: WP-CLI 3.0.1\n"
@@ -36,162 +36,195 @@ msgid "Dashboard"
 msgstr "لوحة التحكم"
 
 #: includes/Admin.php:31
-#: includes/Admin.php:97
+#: includes/Admin.php:99
 msgid "Administrator access is required."
 msgstr "يتطلب هذا الإجراء صلاحيات مدير الموقع."
 
-#: includes/Admin.php:81
+#: includes/Admin.php:83
 msgid "Settings saved."
 msgstr "حُفظت الإعدادات."
 
-#: includes/Admin.php:82
+#: includes/Admin.php:84
 msgid "The change could not be saved. Review the settings and try again."
 msgstr "تعذّر حفظ التغيير. راجع الإعدادات وحاول مجددًا."
 
-#: includes/Admin.php:83
+#: includes/Admin.php:85
 msgid "Module updated. Your settings and enquiries are still here."
 msgstr "حُدّثت الوحدة مع الاحتفاظ بإعداداتك واستفساراتك."
 
-#: includes/Admin.php:99
+#: includes/Admin.php:101
 msgid "Overview"
 msgstr "نظرة عامة"
 
-#: includes/Admin.php:101
+#: includes/Admin.php:103
 #: includes/Core.php:29
 msgid "Forms"
 msgstr "النماذج"
 
-#: includes/Admin.php:103
-#: includes/Entries.php:400
+#: includes/Admin.php:105
+#: includes/Entries.php:473
 msgid "Enquiries"
 msgstr "الاستفسارات"
 
-#: includes/Admin.php:105
-#: includes/Admin.php:217
+#: includes/Admin.php:107
+#: includes/Admin.php:231
 msgid "Email setup"
 msgstr "إعداد البريد الإلكتروني"
 
-#: includes/Admin.php:107
+#: includes/Admin.php:109
 msgid "Settings"
 msgstr "الإعدادات"
 
-#: includes/Admin.php:117
+#: includes/Admin.php:119
 msgid "GV Suite navigation"
 msgstr "قائمة التنقل في GV Suite"
 
-#: includes/Admin.php:157
+#: includes/Admin.php:160
 msgid "Saved enquiries"
 msgstr "الاستفسارات المحفوظة"
 
-#: includes/Admin.php:161
+#: includes/Admin.php:164
 msgid "Notifications to check"
 msgstr "إشعارات تحتاج إلى مراجعة"
 
-#: includes/Admin.php:165
+#: includes/Admin.php:168
 msgid "Email route"
 msgstr "مسار البريد الإلكتروني"
 
-#: includes/Admin.php:172
+#: includes/Admin.php:175
 msgid "Publish your first form"
 msgstr "انشر نموذجك الأول"
 
-#: includes/Admin.php:173
-msgid "Choose a contact or quote form and paste its shortcode into a page. Enquiries will appear here."
-msgstr "اختر نموذج تواصل أو طلب عرض سعر، ثم الصق رمزه القصير في إحدى الصفحات. ستظهر الاستفسارات هنا."
+#: includes/Admin.php:176
+msgid "Choose a contact or quote form and add the GV Suite Form block or shortcode to a page. Enquiries will appear here."
+msgstr "اختر نموذج تواصل أو طلب عرض سعر، ثم أضِف مكوّن «نموذج GV Suite» أو الرمز القصير إلى صفحة. ستظهر الاستفسارات هنا."
 
-#: includes/Admin.php:175
-#: includes/Forms.php:147
+#: includes/Admin.php:178
+#: includes/Block.php:55
+#: includes/Forms.php:244
 msgid "Choose a form"
 msgstr "اختر نموذجًا"
 
-#: includes/Admin.php:180
+#: includes/Admin.php:182
+msgid "Enquiries by stage"
+msgstr "الاستفسارات حسب المرحلة"
+
+#: includes/Admin.php:194
 msgid "Latest enquiries"
 msgstr "أحدث الاستفسارات"
 
-#: includes/Admin.php:181
+#: includes/Admin.php:195
 msgid "View all enquiries"
 msgstr "عرض كل الاستفسارات"
 
-#: includes/Admin.php:189
+#: includes/Admin.php:203
 msgid "Quote"
 msgstr "عرض سعر"
 
-#: includes/Admin.php:189
-#: includes/Forms.php:40
+#: includes/Admin.php:203
+#: includes/Forms.php:47
 msgid "Contact"
 msgstr "تواصل"
 
-#: includes/Admin.php:197
+#: includes/Admin.php:211
 msgid "Modules"
 msgstr "الوحدات"
 
-#: includes/Admin.php:208
+#: includes/Admin.php:222
 msgid "Active"
 msgstr "مفعّلة"
 
-#: includes/Admin.php:208
+#: includes/Admin.php:222
 msgid "Off"
 msgstr "معطّلة"
 
-#: includes/Admin.php:217
+#: includes/Admin.php:231
 msgid "Edit forms"
 msgstr "تعديل النماذج"
 
-#: includes/Admin.php:220
+#: includes/Admin.php:234
 msgid "Turn off"
 msgstr "تعطيل"
 
-#: includes/Admin.php:220
+#: includes/Admin.php:234
 msgid "Turn on"
 msgstr "تفعيل"
 
-#: includes/Admin.php:231
+#: includes/Admin.php:245
 msgid "Automatic"
 msgstr "تلقائي"
 
-#: includes/Admin.php:231
+#: includes/Admin.php:245
 msgid "Light"
 msgstr "فاتح"
 
-#: includes/Admin.php:231
+#: includes/Admin.php:245
 msgid "Dark"
 msgstr "داكن"
 
-#: includes/Admin.php:238
+#: includes/Admin.php:252
 msgid "Appearance"
 msgstr "المظهر"
 
-#: includes/Admin.php:239
+#: includes/Admin.php:253
 msgid "Automatic follows your device. This choice only affects your GV Suite dashboard on this site."
 msgstr "يتبع الوضع التلقائي إعدادات جهازك. يسري اختيارك على لوحة تحكم GV Suite الخاصة بك في هذا الموقع فقط."
 
-#: includes/Admin.php:241
+#: includes/Admin.php:255
 msgid "Dashboard appearance"
 msgstr "مظهر لوحة التحكم"
 
-#: includes/Admin.php:248
+#: includes/Admin.php:262
 msgid "GV Connect and GV AI"
 msgstr "GV Connect وGV AI"
 
-#: includes/Admin.php:250
+#: includes/Admin.php:264
 msgid "No external providers are installed. Forms and email work independently. You can add a provider with a separate WordPress plugin."
 msgstr "لم تُثبّت أي إضافة لمزوّد خدمة خارجي. تعمل النماذج والبريد الإلكتروني دون مزوّد خارجي. يمكنك إضافة مزوّد عبر إضافة ووردبريس منفصلة."
 
-#: includes/Admin.php:252
+#: includes/Admin.php:266
 msgid "Allow individual actions for each module on this site. Leave them unchecked to keep access off. Paused modules cannot run actions."
 msgstr "حدّد الإجراءات المسموح بها لكل وحدة في هذا الموقع. اترك المربعات فارغة لمنع الوصول. لا يمكن للوحدات المعطّلة تنفيذ أي إجراء."
 
-#: includes/Admin.php:256
+#: includes/Admin.php:270
 msgid "Configured"
 msgstr "تم الإعداد"
 
-#: includes/Admin.php:256
+#: includes/Admin.php:270
 msgid "Unavailable. Check the provider settings or remove access."
 msgstr "المزوّد غير متاح. راجع إعداداته أو ألغِ إذن الوصول."
 
-#: includes/Admin.php:272
+#: includes/Admin.php:286
 msgid "Save settings"
 msgstr "حفظ الإعدادات"
+
+#: includes/Block.php:29
+#: includes/Block.php:52
+msgid "GV Suite Form"
+msgstr "نموذج GV Suite"
+
+#: includes/Block.php:30
+#: includes/Block.php:53
+msgid "Show a contact or quote form on a page or post."
+msgstr "اعرض نموذج تواصل أو طلب عرض سعر في صفحة أو مقالة."
+
+#: includes/Block.php:54
+#: includes/Entries.php:304
+#: includes/Entries.php:501
+msgid "Form"
+msgstr "النموذج"
+
+#: includes/Block.php:56
+msgid "Forms are unavailable. Your selection is saved and the page will hide the form."
+msgstr "النماذج غير متاحة حاليًا. حُفظ اختيارك ولن يظهر النموذج في الصفحة."
+
+#: includes/Block.php:57
+msgid "The selected form is unavailable. Restore it or choose another form."
+msgstr "النموذج المحدّد غير متاح. استعده أو اختر نموذجًا آخر."
+
+#: includes/Block.php:58
+msgid "Test the form on the published page. Sending is disabled in the editor."
+msgstr "اختبر النموذج في الصفحة المنشورة. الإرسال معطّل في المحرّر."
 
 #: includes/Connect.php:48
 msgid "Enable the module and allow this action in GV Suite settings."
@@ -233,197 +266,241 @@ msgstr "البريد الإلكتروني"
 msgid "Test notifications or choose a dedicated SMTP connection. When off, forms use WordPress mail."
 msgstr "اختبر الإشعارات أو اختر اتصال SMTP مخصّصًا. عند تعطيل هذه الوحدة، تستخدم النماذج بريد ووردبريس."
 
-#: includes/Core.php:83
+#: includes/Core.php:85
 msgid "GV Suite has paused forms. Check database permissions and reactivate the plugin to finish setting up storage."
 msgstr "أوقفت إضافة GV Suite النماذج مؤقتًا. تحقّق من صلاحيات قاعدة البيانات وأعد تفعيل الإضافة لإكمال إعداد التخزين."
 
-#: includes/Entries.php:63
-#: includes/Entries.php:70
-#: includes/Entries.php:268
+#: includes/Entries.php:68
+#: includes/Entries.php:75
+#: includes/Entries.php:315
 msgid "GV Suite enquiries"
 msgstr "استفسارات GV Suite"
 
-#: includes/Entries.php:91
-#: includes/Forms.php:316
+#: includes/Entries.php:96
+#: includes/Forms.php:456
 msgid "We could not save your enquiry. Please try again."
 msgstr "تعذّر حفظ استفسارك. يُرجى المحاولة مجددًا."
 
-#: includes/Entries.php:236
+#: includes/Entries.php:179
+msgid "New"
+msgstr "جديد"
+
+#: includes/Entries.php:180
+msgid "Contacted"
+msgstr "تمّ التواصل"
+
+#: includes/Entries.php:181
+msgid "Booked"
+msgstr "تمّ الحجز"
+
+#: includes/Entries.php:182
+msgid "Closed"
+msgstr "مغلق"
+
+#: includes/Entries.php:281
 msgid "Name"
 msgstr "الاسم"
 
-#: includes/Entries.php:237
+#: includes/Entries.php:282
+msgid "Form ID"
+msgstr "معرّف النموذج"
+
+#: includes/Entries.php:283
 msgid "Email"
 msgstr "البريد الإلكتروني"
 
-#: includes/Entries.php:238
+#: includes/Entries.php:284
 msgid "Vehicle"
 msgstr "المركبة"
 
-#: includes/Entries.php:239
+#: includes/Entries.php:285
 msgid "Service"
 msgstr "الخدمة"
 
-#: includes/Entries.php:240
-#: includes/Forms.php:52
+#: includes/Entries.php:286
+#: includes/Forms.php:88
 msgid "Message"
 msgstr "الرسالة"
 
-#: includes/Entries.php:252
+#: includes/Entries.php:298
 msgid "Could not read GV Suite enquiries. Please retry the export."
 msgstr "تعذّرت قراءة استفسارات GV Suite. يُرجى إعادة محاولة التصدير."
 
-#: includes/Entries.php:258
-#: includes/Entries.php:419
-msgid "Form"
-msgstr "النموذج"
+#: includes/Entries.php:305
+#: includes/Entries.php:478
+#: includes/Entries.php:502
+#: includes/Entries.php:608
+msgid "Stage"
+msgstr "المرحلة"
 
-#: includes/Entries.php:259
+#: includes/Entries.php:306
 msgid "Submitted (UTC)"
 msgstr "وقت الإرسال بالتوقيت العالمي المنسّق (UTC)"
 
-#: includes/Entries.php:285
+#: includes/Entries.php:332
 msgid "Could not remove GV Suite enquiries. Please retry erasure."
 msgstr "تعذّر حذف استفسارات GV Suite. يُرجى إعادة محاولة المسح."
 
-#: includes/Entries.php:292
+#: includes/Entries.php:339
 msgid "Pending"
 msgstr "قيد الانتظار"
 
-#: includes/Entries.php:293
+#: includes/Entries.php:340
 msgid "Sending"
 msgstr "جارٍ الإرسال"
 
-#: includes/Entries.php:294
+#: includes/Entries.php:341
 msgid "Handed to mailer"
 msgstr "قبلته خدمة البريد"
 
-#: includes/Entries.php:295
+#: includes/Entries.php:342
 msgid "Failed"
 msgstr "فشل الإرسال"
 
-#: includes/Entries.php:296
+#: includes/Entries.php:343
 msgid "Outcome unknown"
 msgstr "النتيجة غير معروفة"
 
-#: includes/Entries.php:301
+#: includes/Entries.php:348
 msgid "Quote request"
 msgstr "طلب عرض سعر"
 
-#: includes/Entries.php:301
+#: includes/Entries.php:348
 msgid "Contact form"
 msgstr "نموذج تواصل"
 
-#: includes/Entries.php:310
+#: includes/Entries.php:357
+msgid "Enquiry stage saved."
+msgstr "حُفظت مرحلة الاستفسار."
+
+#: includes/Entries.php:358
+msgid "No change saved. Check the current stage and try again if needed."
+msgstr "لم تُحفظ التغييرات. تحقّق من المرحلة الحالية وحاول مجددًا عند الحاجة."
+
+#: includes/Entries.php:359
 msgid "Enquiry deleted."
 msgstr "حُذف الاستفسار."
 
-#: includes/Entries.php:311
+#: includes/Entries.php:360
 msgid "Retention settings saved."
 msgstr "حُفظت إعدادات الاحتفاظ بالبيانات."
 
-#: includes/Entries.php:312
+#: includes/Entries.php:361
 msgid "The mailer accepted the notification."
 msgstr "قبلت خدمة البريد الإشعار."
 
-#: includes/Entries.php:313
+#: includes/Entries.php:362
 msgid "The retry failed. Check your email setup before retrying."
 msgstr "فشلت المحاولة. تحقّق من إعدادات البريد الإلكتروني قبل المحاولة مجددًا."
 
-#: includes/Entries.php:314
+#: includes/Entries.php:363
 msgid "The outcome is uncertain. Check your mail provider before taking further action."
 msgstr "النتيجة غير مؤكّدة. راجع مزوّد خدمة البريد قبل اتخاذ أي إجراء آخر."
 
-#: includes/Entries.php:315
+#: includes/Entries.php:364
 msgid "No change was made. Refresh the enquiry and check its notification status."
 msgstr "لم يتغيّر شيء. أعد تحميل صفحة الاستفسار وتحقّق من حالة الإشعار."
 
-#: includes/Entries.php:316
+#: includes/Entries.php:365
 msgid "Could not save changes. Check the values and try again."
 msgstr "تعذّر حفظ التغييرات. تحقّق من القيم وحاول مجددًا."
 
-#: includes/Entries.php:328
+#: includes/Entries.php:377
 msgid "You cannot change these enquiries."
 msgstr "ليست لديك صلاحية تعديل هذه الاستفسارات."
 
-#: includes/Entries.php:404
-#: includes/Entries.php:421
-#: includes/Entries.php:514
+#: includes/Entries.php:458
+msgid "Enter a complete email address."
+msgstr "أدخل عنوان بريد إلكتروني كاملًا."
+
+#: includes/Entries.php:459
+#: includes/Entries.php:492
+#: includes/Entries.php:537
+msgid "Clear filter"
+msgstr "إلغاء التصفية"
+
+#: includes/Entries.php:476
+msgid "Exact email"
+msgstr "عنوان البريد الإلكتروني المطابق تمامًا"
+
+#: includes/Entries.php:480
+msgid "All stages"
+msgstr "جميع المراحل"
+
+#: includes/Entries.php:483
+#: includes/Entries.php:504
+#: includes/Entries.php:617
 msgid "Notification"
 msgstr "الإشعار"
 
-#: includes/Entries.php:406
+#: includes/Entries.php:485
 msgid "All statuses"
 msgstr "كل الحالات"
 
-#: includes/Entries.php:411
+#: includes/Entries.php:490
 msgid "Filter"
 msgstr "تصفية"
 
-#: includes/Entries.php:415
+#: includes/Entries.php:497
 msgid "Enquiry list"
 msgstr "قائمة الاستفسارات"
 
-#: includes/Entries.php:418
+#: includes/Entries.php:500
 msgid "From"
 msgstr "المُرسِل"
 
-#: includes/Entries.php:420
+#: includes/Entries.php:503
 msgid "Received"
 msgstr "وقت الاستلام"
 
-#: includes/Entries.php:427
+#: includes/Entries.php:510
 msgid "View enquiry"
 msgstr "عرض الاستفسار"
 
-#: includes/Entries.php:439
+#: includes/Entries.php:523
 msgid "Enquiry pages"
 msgstr "صفحات الاستفسارات"
 
-#: includes/Entries.php:441
+#: includes/Entries.php:525
 msgid "Previous"
 msgstr "السابقة"
 
 #. translators: 1: current page, 2: total number of pages.
-#: includes/Entries.php:445
+#: includes/Entries.php:529
 #, php-format
 msgid "Page %1$s of %2$s"
 msgstr "الصفحة %1$s من %2$s"
 
-#: includes/Entries.php:448
+#: includes/Entries.php:532
 msgid "Next"
 msgstr "التالية"
 
-#: includes/Entries.php:453
-msgid "No enquiries match this status."
-msgstr "لا توجد استفسارات بهذه الحالة."
+#: includes/Entries.php:537
+msgid "No enquiries match these filters."
+msgstr "لا توجد استفسارات تطابق معايير التصفية هذه."
 
-#: includes/Entries.php:453
-msgid "Clear filter"
-msgstr "إلغاء التصفية"
-
-#: includes/Entries.php:455
+#: includes/Entries.php:539
 msgid "Your first enquiry will appear here when someone submits a form."
 msgstr "سيظهر أول استفسار هنا عندما يُرسل أحد الزوّار نموذجًا."
 
-#: includes/Entries.php:457
+#: includes/Entries.php:541
 msgid "Set up a form"
 msgstr "إعداد نموذج"
 
-#: includes/Entries.php:462
+#: includes/Entries.php:546
 msgid "Data retention"
 msgstr "الاحتفاظ بالبيانات"
 
-#: includes/Entries.php:463
+#: includes/Entries.php:547
 msgid "WordPress removes older enquiries during scheduled cleanup, even when Forms is off. Shortening this period can permanently delete existing entries."
 msgstr "يحذف ووردبريس الاستفسارات القديمة أثناء التنظيف المجدول حتى عند تعطيل وحدة النماذج. قد يؤدي تقصير هذه المدة إلى حذف استفسارات موجودة نهائيًا."
 
-#: includes/Entries.php:466
+#: includes/Entries.php:550
 msgid "Keep enquiries for"
 msgstr "مدة الاحتفاظ بالاستفسارات"
 
 #. translators: %s: number of days to keep an enquiry.
-#: includes/Entries.php:472
+#: includes/Entries.php:556
 #, php-format
 msgid "%s day"
 msgid_plural "%s days"
@@ -434,211 +511,275 @@ msgstr[3] "%s أيام"
 msgstr[4] "%s يومًا"
 msgstr[5] "%s يوم"
 
-#: includes/Entries.php:472
+#: includes/Entries.php:556
 msgid "Until deleted manually"
 msgstr "حتى حذفها يدويًا"
 
-#: includes/Entries.php:477
+#: includes/Entries.php:561
 msgid "Save retention"
 msgstr "حفظ مدة الاحتفاظ"
 
-#: includes/Entries.php:479
+#: includes/Entries.php:563
 msgid "For a verified visitor request, use Export Personal Data or Erase Personal Data under WordPress Tools."
 msgstr "بعد التحقّق من طلب الزائر، استخدم «تصدير البيانات الشخصية» أو «مسح البيانات الشخصية» ضمن «أدوات» في ووردبريس."
 
-#: includes/Entries.php:487
+#: includes/Entries.php:577
 msgid "Back to enquiries"
 msgstr "العودة إلى الاستفسارات"
 
-#: includes/Entries.php:489
+#: includes/Entries.php:579
 msgid "This enquiry is no longer available."
 msgstr "لم يعد هذا الاستفسار متاحًا."
 
-#: includes/Entries.php:495
+#: includes/Entries.php:585
 msgid "The mailer accepted the notification. Check with your mail provider for delivery details."
 msgstr "قبلت خدمة البريد الإشعار. راجع مزوّد خدمة البريد لمعرفة تفاصيل التسليم."
 
-#: includes/Entries.php:496
+#: includes/Entries.php:586
 msgid "Check the recipient and email setup before retrying. The retry uses the original recipient and your current mail settings."
 msgstr "تحقّق من المستلم وإعدادات البريد الإلكتروني قبل المحاولة مجددًا. سيُرسل الإشعار إلى المستلم الأصلي باستخدام إعدادات البريد الحالية."
 
-#: includes/Entries.php:497
+#: includes/Entries.php:587
 msgid "Your mail provider may have accepted this message. Check its logs. Retries are blocked to avoid sending twice."
 msgstr "ربما قبل مزوّد خدمة البريد هذه الرسالة. راجع سجلاته. مُنعت إعادة المحاولة لتجنّب إرسال الرسالة مرتين."
 
-#: includes/Entries.php:498
+#: includes/Entries.php:588
 msgid "Refresh this page in a few minutes to check progress."
 msgstr "أعد تحميل الصفحة بعد بضع دقائق لمتابعة الحالة."
 
-#: includes/Entries.php:517
+#: includes/Entries.php:604
+msgid "Follow-up"
+msgstr "المتابعة"
+
+#: includes/Entries.php:605
+msgid "For your records only. Changing this stage leaves the calendar and email untouched."
+msgstr "للتوثيق فقط. تغيير المرحلة لا يعدّل التقويم ولا يرسل أي بريد إلكتروني."
+
+#: includes/Entries.php:610
+msgid "Save stage"
+msgstr "حفظ المرحلة"
+
+#: includes/Entries.php:613
+msgid "Last updated"
+msgstr "آخر تحديث"
+
+#: includes/Entries.php:620
 msgid "Recipient"
 msgstr "المستلم"
 
-#: includes/Entries.php:520
+#: includes/Entries.php:623
 msgid "Last attempt"
 msgstr "آخر محاولة"
 
-#: includes/Entries.php:526
+#: includes/Entries.php:629
 msgid "Retry notification"
 msgstr "إعادة محاولة إرسال الإشعار"
 
-#: includes/Entries.php:528
+#: includes/Entries.php:631
 msgid "Check email setup"
 msgstr "التحقّق من إعدادات البريد الإلكتروني"
 
-#: includes/Entries.php:534
+#: includes/Entries.php:637
 msgid "Delete enquiry"
 msgstr "حذف الاستفسار"
 
-#: includes/Entries.php:537
+#: includes/Entries.php:640
 msgid "I understand this will permanently delete the enquiry and its notification record."
 msgstr "أدرك أن هذا الإجراء سيحذف الاستفسار وسجل الإشعار المرتبط به نهائيًا."
 
-#: includes/Entries.php:538
+#: includes/Entries.php:641
 msgid "Delete permanently"
 msgstr "حذف نهائي"
 
-#: includes/Forms.php:40
-#: includes/Forms.php:384
+#: includes/Forms.php:47
+#: includes/Forms.php:534
 msgid "Request a quote"
 msgstr "طلب عرض سعر"
 
-#: includes/Forms.php:45
+#: includes/Forms.php:81
 msgid "Your name"
 msgstr "اسمك"
 
-#: includes/Forms.php:46
+#: includes/Forms.php:82
 msgid "Email address"
 msgstr "عنوان البريد الإلكتروني"
 
-#: includes/Forms.php:49
+#: includes/Forms.php:85
 msgid "Vehicle make and model"
 msgstr "ماركة المركبة وطرازها"
 
-#: includes/Forms.php:50
+#: includes/Forms.php:86
 msgid "Service needed"
 msgstr "الخدمة المطلوبة"
 
-#: includes/Forms.php:79
+#: includes/Forms.php:116
 msgid "Form saved. Pages using its shortcode now use these settings."
 msgstr "حُفظ النموذج. تسري هذه الإعدادات الآن على الصفحات التي تستخدم رمزه القصير."
 
-#: includes/Forms.php:80
+#: includes/Forms.php:117
+msgid "Form created. Review the notification address before publishing its shortcode."
+msgstr "أُنشئ النموذج. راجع عنوان تلقّي الإشعارات قبل نشر الرمز القصير للنموذج."
+
+#: includes/Forms.php:118
+msgid "Choose an unused form name of up to 60 characters and a valid source form."
+msgstr "اختر اسمًا غير مستخدم للنموذج لا يتجاوز 60 حرفًا، وحدّد نموذجًا صالحًا لنسخ الحقول منه."
+
+#: includes/Forms.php:119
+msgid "The form changed while you were editing. Review the latest settings and try again."
+msgstr "تغيّر النموذج أثناء تعديله. راجع أحدث الإعدادات وحاول مجددًا."
+
+#: includes/Forms.php:120
 msgid "No changes saved. Check the notification address, enter every label and use each position once."
 msgstr "لم تُحفظ التغييرات. تحقّق من عنوان تلقّي الإشعارات، وأدخل تسمية لكل حقل، واختر موضعًا مختلفًا لكل منها."
 
-#: includes/Forms.php:81
+#: includes/Forms.php:121
 msgid "WordPress could not save the form. Please try again."
 msgstr "تعذّر على ووردبريس حفظ النموذج. يُرجى المحاولة مجددًا."
 
-#: includes/Forms.php:88
+#: includes/Forms.php:128
 msgid "You cannot change these settings."
 msgstr "ليست لديك صلاحية تغيير هذه الإعدادات."
 
-#: includes/Forms.php:159
+#: includes/Forms.php:248
+msgid "(paused)"
+msgstr "(متوقف مؤقتًا)"
+
+#: includes/Forms.php:251
+msgid "Open form"
+msgstr "فتح النموذج"
+
+#: includes/Forms.php:254
+msgid "Create a form"
+msgstr "إنشاء نموذج"
+
+#: includes/Forms.php:258
+msgid "The name is public. Each form gets its own shortcode. We copy the saved fields and use the site administrator as the initial recipient."
+msgstr "الاسم ظاهر للجميع. لكل نموذج رمز قصير خاص به. ننسخ الحقول المحفوظة ونحدّد مدير الموقع مستلمًا افتراضيًا للإشعارات."
+
+#: includes/Forms.php:261
+msgid "Form name"
+msgstr "اسم النموذج"
+
+#: includes/Forms.php:265
+msgid "Copy fields from"
+msgstr "نسخ الحقول من"
+
+#: includes/Forms.php:272
+msgid "Create form"
+msgstr "إنشاء النموذج"
+
+#: includes/Forms.php:284
 msgid "Edit the labels and choose a position for each field. Existing enquiries keep their original answers."
 msgstr "عدّل التسميات واختر موضع كل حقل. ستبقى الإجابات الأصلية في الاستفسارات السابقة كما هي."
 
-#: includes/Forms.php:168
+#: includes/Forms.php:293
 msgid "Position"
 msgstr "الموضع"
 
-#: includes/Forms.php:180
+#: includes/Forms.php:305
 msgid "Required"
 msgstr "إلزامي"
 
-#: includes/Forms.php:187
+#: includes/Forms.php:312
 msgid "Notification email"
 msgstr "البريد الإلكتروني لتلقّي الإشعارات"
 
-#: includes/Forms.php:190
+#: includes/Forms.php:315
 msgid "Leave blank to notify the site administrator. Only site administrators can read the enquiry in the inbox."
 msgstr "اترك الحقل فارغًا لإشعار مدير الموقع. يمكن لمديري الموقع وحدهم قراءة الاستفسار في صندوق الوارد."
 
-#: includes/Forms.php:191
+#: includes/Forms.php:319
+msgid "Pause this form on all pages and keep its settings and enquiries"
+msgstr "إيقاف هذا النموذج مؤقتًا في جميع الصفحات مع الاحتفاظ بإعداداته واستفساراته"
+
+#: includes/Forms.php:322
 msgid "Save form"
 msgstr "حفظ النموذج"
 
-#: includes/Forms.php:195
+#: includes/Forms.php:326
 msgid "Add to a page"
 msgstr "إضافة إلى صفحة"
 
-#: includes/Forms.php:196
-msgid "Paste this into a Shortcode block in a page or post."
-msgstr "الصق هذا الرمز في مكوّن «الرمز القصير» ضمن صفحة أو مقالة."
+#: includes/Forms.php:328
+msgid "This form is paused. Clear the pause checkbox and save to display it again."
+msgstr "هذا النموذج متوقف مؤقتًا. أزِل علامة الإيقاف المؤقت واحفظ التغييرات لعرضه مجددًا."
 
-#: includes/Forms.php:198
+#: includes/Forms.php:330
+msgid "Choose this form in a GV Suite Form block or paste the code below into a Shortcode block."
+msgstr "اختر هذا النموذج في مكوّن «نموذج GV Suite» أو الصق الرمز أدناه في مكوّن «الرمز القصير»."
+
+#: includes/Forms.php:333
 msgid "Form shortcode"
 msgstr "الرمز القصير للنموذج"
 
-#: includes/Forms.php:199
+#: includes/Forms.php:334
 msgid "Copied"
 msgstr "تم النسخ"
 
-#: includes/Forms.php:199
+#: includes/Forms.php:334
 msgid "Shortcode selected. Copy it with your keyboard."
 msgstr "تم تحديد الرمز القصير. انسخه باستخدام لوحة المفاتيح."
 
-#: includes/Forms.php:199
+#: includes/Forms.php:334
 msgid "Copy shortcode"
 msgstr "نسخ الرمز القصير"
 
-#: includes/Forms.php:204
+#: includes/Forms.php:339
 msgid "Preview"
 msgstr "معاينة"
 
-#: includes/Forms.php:205
+#: includes/Forms.php:340
 msgid "Sending is disabled in the preview. Save your changes to update the live form."
 msgstr "الإرسال معطّل أثناء المعاينة. احفظ تغييراتك لتحديث النموذج المنشور."
 
-#: includes/Forms.php:245
+#: includes/Forms.php:382
 msgid "Thank you. Your enquiry has been saved."
 msgstr "شكرًا لك. حفظنا استفسارك."
 
-#: includes/Forms.php:254
+#: includes/Forms.php:391
 msgid "Leave this field blank"
 msgstr "اترك هذا الحقل فارغًا"
 
-#: includes/Forms.php:259
+#: includes/Forms.php:396
 msgid "Check the highlighted fields and try again."
 msgstr "تحقّق من الحقول المميّزة وحاول مجددًا."
 
-#: includes/Forms.php:276
+#: includes/Forms.php:413
 msgid "We could not verify this form. Please try again."
 msgstr "تعذّر التحقّق من هذا النموذج. يُرجى المحاولة مجددًا."
 
-#: includes/Forms.php:286
+#: includes/Forms.php:423
 msgid "Enter a shorter text value."
 msgstr "أدخل نصًا أقصر."
 
-#: includes/Forms.php:298
+#: includes/Forms.php:435
 msgid "Enter a valid email address."
 msgstr "أدخل عنوان بريد إلكتروني صحيحًا."
 
-#: includes/Forms.php:302
+#: includes/Forms.php:439
 msgid "Complete this field."
 msgstr "أكمل هذا الحقل."
 
 #. translators: %d is the maximum field length.
-#: includes/Forms.php:305
+#: includes/Forms.php:442
 #, php-format
 msgid "Use %d characters or fewer."
 msgstr "الحد الأقصى لعدد الأحرف هو %d."
 
-#: includes/Forms.php:312
+#: includes/Forms.php:452
 msgid "This form is temporarily unavailable. Please contact the site another way."
 msgstr "هذا النموذج غير متاح مؤقتًا. يُرجى التواصل مع الموقع بطريقة أخرى."
 
-#: includes/Forms.php:314
+#: includes/Forms.php:454
 msgid "Too many enquiries from this connection. Please wait 10 minutes and try again."
 msgstr "تلقّينا عددًا كبيرًا من الاستفسارات عبر هذا الاتصال. يُرجى الانتظار 10 دقائق ثم المحاولة مجددًا."
 
-#: includes/Forms.php:348
+#: includes/Forms.php:498
 msgid "(optional)"
 msgstr "(اختياري)"
 
 #. translators: %d is the number of days before scheduled deletion.
-#: includes/Forms.php:375
+#: includes/Forms.php:525
 #, php-format
 msgid "This site stores your enquiry to respond and schedules deletion after %d day."
 msgid_plural "This site stores your enquiry to respond and schedules deletion after %d days."
@@ -649,15 +790,15 @@ msgstr[3] "يحفظ هذا الموقع استفسارك للردّ عليك و�
 msgstr[4] "يحفظ هذا الموقع استفسارك للردّ عليك ويُجدول حذفه بعد %d يومًا."
 msgstr[5] "يحفظ هذا الموقع استفسارك للردّ عليك ويُجدول حذفه بعد %d يوم."
 
-#: includes/Forms.php:378
+#: includes/Forms.php:528
 msgid "This site stores your enquiry to respond and keeps it until an administrator deletes it."
 msgstr "يحفظ هذا الموقع استفسارك للردّ عليك ويحتفظ به حتى يحذفه أحد مديري الموقع."
 
-#: includes/Forms.php:381
+#: includes/Forms.php:531
 msgid "Privacy policy"
 msgstr "سياسة الخصوصية"
 
-#: includes/Forms.php:384
+#: includes/Forms.php:534
 msgid "Send enquiry"
 msgstr "إرسال الاستفسار"
 
@@ -674,7 +815,7 @@ msgid "SMTP needs setup"
 msgstr "يلزم إعداد SMTP"
 
 #: includes/Mail.php:37
-#: includes/Mail.php:210
+#: includes/Mail.php:211
 msgid "Choose an email service"
 msgstr "اختر خدمة البريد الإلكتروني"
 
@@ -694,114 +835,114 @@ msgstr "سجّل الدخول إلى ووردبريس لقراءة الاستف�
 msgid "You cannot perform this email action."
 msgstr "ليست لديك صلاحية تنفيذ هذا الإجراء المتعلّق بالبريد الإلكتروني."
 
-#: includes/Mail.php:177
+#: includes/Mail.php:178
 msgid "GV Suite email test"
 msgstr "اختبار البريد الإلكتروني في GV Suite"
 
-#: includes/Mail.php:178
+#: includes/Mail.php:179
 msgid "You requested this email to test enquiry notifications in GV Suite."
 msgstr "طلبت هذه الرسالة لاختبار إشعارات الاستفسارات في GV Suite."
 
-#: includes/Mail.php:188
+#: includes/Mail.php:189
 msgid "Email service saved. Send a test to check it."
 msgstr "حُفظت خدمة البريد الإلكتروني. أرسل رسالة اختبار للتحقّق منها."
 
-#: includes/Mail.php:189
+#: includes/Mail.php:190
 msgid "WordPress could not save your email service. Try again."
 msgstr "تعذّر على ووردبريس حفظ خدمة البريد الإلكتروني. حاول مجددًا."
 
-#: includes/Mail.php:190
+#: includes/Mail.php:191
 msgid "Choose WordPress mail or finish setting up SMTP first."
 msgstr "اختر بريد ووردبريس أو أكمل إعداد SMTP أولًا."
 
-#: includes/Mail.php:191
+#: includes/Mail.php:192
 msgid "The mail service accepted the test. Check your inbox and spam folder to confirm delivery."
 msgstr "قبلت خدمة البريد رسالة الاختبار. تحقّق من صندوق الوارد ومجلد الرسائل غير المرغوب فيها للتأكّد من وصولها."
 
-#: includes/Mail.php:192
+#: includes/Mail.php:193
 msgid "The test failed. Check your WordPress account email and mail service settings."
 msgstr "فشل الاختبار. تحقّق من عنوان البريد الإلكتروني لحسابك في ووردبريس وإعدادات خدمة البريد."
 
-#: includes/Mail.php:193
+#: includes/Mail.php:194
 msgid "The mail service did not confirm the result. Check your inbox and your provider’s activity before testing again."
 msgstr "لم تؤكّد خدمة البريد النتيجة. تحقّق من صندوق الوارد وسجل نشاط مزوّد الخدمة قبل تكرار الاختبار."
 
-#: includes/Mail.php:204
+#: includes/Mail.php:205
 msgid "Enquiry notifications"
 msgstr "إشعارات الاستفسارات"
 
-#: includes/Mail.php:205
+#: includes/Mail.php:206
 msgid "Each notification includes the enquiry type and a link to the inbox. Visitor details stay in WordPress."
 msgstr "يتضمّن كل إشعار نوع الاستفسار ورابطًا إلى صندوق الوارد. تبقى بيانات الزائر في ووردبريس."
 
-#: includes/Mail.php:213
+#: includes/Mail.php:214
 msgid "Use WordPress mail"
 msgstr "استخدام بريد ووردبريس"
 
-#: includes/Mail.php:214
+#: includes/Mail.php:215
 msgid "Use the same mail service as the rest of this site."
 msgstr "استخدام خدمة البريد نفسها التي يستخدمها باقي الموقع."
 
-#: includes/Mail.php:218
+#: includes/Mail.php:219
 msgid "Use custom SMTP"
 msgstr "استخدام اتصال SMTP مخصّص"
 
-#: includes/Mail.php:219
+#: includes/Mail.php:220
 msgid "Send only GV Suite notifications through a separate encrypted connection."
 msgstr "إرسال إشعارات GV Suite وحدها عبر اتصال مشفّر منفصل."
 
-#: includes/Mail.php:222
+#: includes/Mail.php:223
 msgid "Notifications cannot be sent. Choose WordPress mail or check the SMTP setup."
 msgstr "تعذّر إرسال الإشعارات. اختر بريد ووردبريس أو تحقّق من إعدادات SMTP."
 
-#: includes/Mail.php:225
+#: includes/Mail.php:226
 msgid "How to set up SMTP"
 msgstr "كيفية إعداد SMTP"
 
-#: includes/Mail.php:226
+#: includes/Mail.php:227
 msgid "Ask your site operator to enable OpenSSL and define these settings in wp-config.php."
 msgstr "اطلب من المسؤول عن تشغيل الموقع تفعيل OpenSSL وتعريف هذه الإعدادات في ملف wp-config.php."
 
-#: includes/Mail.php:228
+#: includes/Mail.php:229
 msgid "one fully qualified server name"
 msgstr "اسم نطاق مؤهّل بالكامل لخادم واحد"
 
-#: includes/Mail.php:231
+#: includes/Mail.php:232
 msgid "authorised sender email"
 msgstr "عنوان البريد الإلكتروني للمرسل المصرّح له"
 
-#: includes/Mail.php:232
+#: includes/Mail.php:233
 msgid "587 for STARTTLS by default or 465 for implicit TLS"
 msgstr "المنفذ 587 لبروتوكول STARTTLS افتراضيًا أو 465 لاتصال TLS الضمني"
 
-#: includes/Mail.php:234
+#: includes/Mail.php:235
 msgid "required site ID"
 msgstr "معرّف الموقع المطلوب"
 
-#: includes/Mail.php:237
+#: includes/Mail.php:238
 msgid "Save the service here after setup. GV Suite never stores SMTP credentials in the database."
 msgstr "احفظ الخدمة هنا بعد إكمال الإعداد. لا تخزّن إضافة GV Suite بيانات اعتماد SMTP في قاعدة البيانات أبدًا."
 
-#: includes/Mail.php:240
+#: includes/Mail.php:241
 msgid "Save email service"
 msgstr "حفظ خدمة البريد الإلكتروني"
 
-#: includes/Mail.php:245
+#: includes/Mail.php:246
 msgid "Test email"
 msgstr "اختبار البريد الإلكتروني"
 
-#: includes/Mail.php:248
+#: includes/Mail.php:249
 msgid "Send one test to your WordPress account email using the saved service. Save any changes first."
 msgstr "أرسل رسالة اختبار واحدة إلى بريد حسابك في ووردبريس باستخدام الخدمة المحفوظة. احفظ أي تغييرات أولًا."
 
-#: includes/Mail.php:252
+#: includes/Mail.php:253
 msgid "Send me a test"
 msgstr "إرسال رسالة اختبار إليّ"
 
-#: includes/Mail.php:254
+#: includes/Mail.php:255
 msgid "The service can accept a message even if it never arrives. Check your inbox and spam folder."
 msgstr "قد تقبل الخدمة الرسالة حتى إن لم تصل إليك. تحقّق من صندوق الوارد ومجلد الرسائل غير المرغوب فيها."
 
-#: includes/Mail.php:255
+#: includes/Mail.php:256
 msgid "View enquiry status"
 msgstr "عرض حالة الاستفسار"

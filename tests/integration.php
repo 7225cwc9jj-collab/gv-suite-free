@@ -70,6 +70,18 @@ try {
 	$assert( ! Entries::retry( $first, 1 ), 'Successful mail retried' );
 	$assert( Entries::submit( 'quote', $fields, $uuid, $recipient ) !== $first, 'Shared request ID merged distinct forms' );
 	$assert( Entries::install() && 2 === Entries::count(), 'Schema reinstallation lost data' );
+	$assert( 2 === Entries::stage_counts()['new'], 'Missing new enquiries' );
+	wp_set_current_user( 0 );
+	$assert( ! Entries::change_stage( $first, 0, 'closed' ), 'Guest changed stage' );
+	wp_set_current_user( get_users( [ 'role' => 'administrator', 'number' => 1, 'fields' => 'ID' ] )[0] );
+	$assert( ! Entries::change_stage( $first, 0, 'invalid' ), 'Invalid stage accepted' );
+	$assert( Entries::change_stage( $first, 0, 'booked' ), 'Booking label rejected' );
+	$assert( 1 === Entries::count( 'handed', 'booked', strtoupper( $visitor ) ), 'Combined filter mismatch' );
+	$assert( Entries::change_stage( $first, 1, 'closed' ) && Entries::change_stage( $first, 2, 'new' ), 'Reopen failed' );
+	$assert( ! Entries::change_stage( $first, 0, 'booked' ), 'Reopen unblocked stale revision' );
+	$assert( 2 === count( $mail ) && Entries::get( $first )['stage_updated'], 'Mail or timestamp changed unexpectedly' );
+	wp_set_current_user( 0 );
+
 
 	$mode = 'failure';
 	$failed = $send();

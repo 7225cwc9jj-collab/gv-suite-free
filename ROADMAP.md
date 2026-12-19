@@ -4,7 +4,7 @@ Our first goal is simple. If a customer asks for a quote while email is down, th
 
 ## Available for testing
 
-[Version 0.1.0](https://github.com/7225cwc9jj-collab/gv-suite-free/raw/refs/heads/main/downloads/gv-suite-0.1.0.zip) includes contact and quote forms, a local inbox, configurable retention and notification retries for confirmed failures. Use a disposable WordPress site with sample data and a mail catcher. [Open the demo source](site/) to try a simulation without installing WordPress.
+[Version 0.1.0](https://github.com/7225cwc9jj-collab/gv-suite-free/raw/refs/heads/main/downloads/gv-suite-0.1.0.zip) includes contact and quote forms, a local inbox, configurable retention and notification retries for confirmed failures. Use a disposable WordPress site with sample data and a mail catcher. [Open the demo source](https://github.com/7225cwc9jj-collab/gv-suite-free/tree/main/site) to try a simulation without installing WordPress.
 
 ## In development
 

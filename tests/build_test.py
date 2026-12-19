@@ -19,6 +19,8 @@ with tempfile.TemporaryDirectory() as folder:
     for rel in DEVELOPMENT | {"gv-suite/" + name for name in RUNTIME}:
         (clone / rel).parent.mkdir(exist_ok=True, parents=True)
         shutil.copyfile(ROOT / rel, clone / rel)
+    # The directory build omits only the update opt-out header.
+    directory = [sys.executable, str(clone / "tools/directory.py")]
     private = clone / "unreleased"
     private.mkdir()
     marker = secrets.token_hex(32).encode("ascii")
@@ -39,7 +41,21 @@ with tempfile.TemporaryDirectory() as folder:
                 expected = {"gv-suite-free/" + rel for rel in expected | DEVELOPMENT}
             assert set(result.namelist()) == expected
             assert all(marker not in result.read(rel) for rel in expected)
+    subprocess.run(directory, check=True, stdout=subprocess.DEVNULL)
+    installs = list((clone / "dist").glob("gv-suite-[0-9]*.zip"))
+    assert len(installs) == 2
+    standalone = next(f for f in installs if not f.name.endswith("-wordpress-org.zip"))
+    candidate = next(f for f in installs if f.name.endswith("-wordpress-org.zip"))
+    with ZipFile(standalone) as original, ZipFile(candidate) as upload:
+        assert original.namelist() == upload.namelist() and upload.testzip() is None
+        for item in upload.namelist():
+            expected = original.read(item)
+            if item == "gv-suite/gv-suite.php":
+                assert expected.count(b" * Update URI: false\n") == 1
+                expected = expected.replace(b" * Update URI: false\n", b"")
+            assert upload.read(item) == expected
     (plugin / "unexpected.php").write_bytes(marker)
+    assert subprocess.run(directory, capture_output=True).returncode != 0
     assert subprocess.run(command, capture_output=True).returncode != 0
     (plugin / "unexpected.php").unlink()
     (plugin / "readme.txt").unlink()
